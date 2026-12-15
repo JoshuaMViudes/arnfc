@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" role="img" aria-labelledby="title desc">
+<title id="title">Símbolo da Áurea — ponte de pedras vista de cima</title>
+<desc id="desc">Trecho de calçamento em ponte antiga, com andaime indicando construção.</desc>
+<path d="M24 45H276V196H24Z" fill="#E7DFD2" stroke="#263746" stroke-width="3"/>
+<path d="M24 61H276M24 180H276" stroke="#C9B99F" stroke-width="3"/>
+<path d="M44 46V61M80 46V61M116 46V61M152 46V61M188 46V61M224 46V61M260 46V61M62 61V180M134 61V180M206 61V180M44 180V195M80 180V195M116 180V195M152 180V195M188 180V195M224 180V195M260 180V195" fill="none" stroke="#C9B99F" stroke-width="2.4"/>
+<path d="M214 36V18M240 36V18M208 19H246M214 19L240 36M240 19L214 36" fill="none" stroke="#B46C4B" stroke-width="3" stroke-linecap="round"/>
+<path d="M220 5h14v12h-14z" fill="#C9B99F" stroke="#263746" stroke-width="1.5"/>
+<path d="M284 43V199" stroke="#B46C4B" stroke-width="2.5" stroke-dasharray="5 6"/>
+<path d="M54 105H246V157H54Z" fill="#F6F0E6" stroke="#263746" stroke-width="2"/>
+<path d="M61 112H239M61 150H239" stroke="#C9B99F" stroke-width="1.5"/>
+<path d="M84 215c18-8 37 8 55 0s37 8 55 0 37 8 55 0" fill="none" stroke="#B46C4B" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

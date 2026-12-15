@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" role="img" aria-labelledby="title desc">
+<title id="title">A ponte da Áurea</title>
+<desc id="desc">Uma loja local e um celular são aproximados por uma ponte de pedra antiga em construção, símbolo da ligação entre negócio, Áurea e cliente.</desc>
+<rect width="760" height="510" rx="20" fill="#F6F0E6"/>
+<!-- Sol discreto e linhas de horizonte: acolhimento, sem competir com o arco. -->
+<circle cx="378" cy="132" r="94" fill="#EBE3D6"/>
+<path d="M42 404H718" stroke="#D9CFBF" stroke-width="2"/>
+<!-- Estabelecimento: uma porta simples, janela e toldo de cobre. -->
+<g transform="translate(42 132)">
+  <path d="M0 54 91 12l91 42v148H0Z" fill="#FFFCF7" stroke="#263746" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-5 54H187v25H-5Z" fill="#263746"/>
+  <path d="M4 79h174v17H4Z" fill="#B46C4B"/>
+  <path d="M4 79h174M33 79v17m35-17v17m35-17v17m35-17v17m35-17v17" stroke="#F6F0E6" stroke-width="2"/>
+  <rect x="23" y="113" width="54" height="53" rx="2" fill="#E7DFD2" stroke="#263746" stroke-width="3"/>
+  <path d="M50 113v53M23 140h54" stroke="#263746" stroke-width="2"/>
+  <path d="M102 211v-63a25 25 0 0 1 50 0v63" fill="#D6A48E" stroke="#263746" stroke-width="3"/>
+  <circle cx="140" cy="179" r="2.8" fill="#263746"/>
+  <text x="91" y="108" text-anchor="middle" fill="#263746" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">SEU NEGÓCIO</text>
+</g>
+<!-- Celular: a vitrine digital, não um painel já lançado. -->
+<g transform="translate(536 68)">
+  <rect width="160" height="292" rx="24" fill="#263746"/>
+  <rect x="8" y="9" width="144" height="274" rx="18" fill="#FFFCF7"/>
+  <rect x="58" y="15" width="44" height="6" rx="3" fill="#263746"/>
+  <text x="24" y="49" fill="#263746" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1">CARDÁPIO / VITRINE</text>
+  <rect x="23" y="63" width="114" height="79" rx="7" fill="#E7DFD2"/>
+  <circle cx="80" cy="102" r="25" fill="#D6A48E"/>
+  <path d="M59 107c8-17 34-23 45-1-6 15-30 22-45 1Z" fill="#B46C4B"/>
+  <path d="M24 160h88M24 171h65M24 194h112M24 205h79" stroke="#D9CFBF" stroke-width="5" stroke-linecap="round"/>
+  <rect x="24" y="228" width="112" height="31" rx="15" fill="#8C4F38"/>
+  <text x="80" y="247" text-anchor="middle" fill="#FFFCF7" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing=".5">FALAR COM A EQUIPE</text>
+</g>
+<!-- Ponte medieval: arco amplo, alvenaria em fiadas e juntas de pedra. -->
+<path d="M112 261H654V359H522c-25 0-32-20-44-44-21-43-49-68-97-68s-76 25-97 68c-12 24-19 44-44 44H112Z" fill="#263746"/>
+<path d="M118 255H649v20H118Z" fill="#263746"/>
+<path d="M127 266h510M128 289h74m440 0h-79M126 314h87m412 0h-87M130 338h108m283 0h105" fill="none" stroke="#C9B99F" stroke-width="3" stroke-linecap="round"/>
+<path d="M153 256v19m43-19v19m43-19v19m43-19v19m43-19v19m43-19v19m43-19v19m43-19v19m43-19v19m43-19v19m43-19v19" stroke="#C9B99F" stroke-width="2"/>
+<path d="M239 359c9-29 19-55 35-78 28-42 63-62 107-62s79 20 107 62c16 23 26 49 35 78" fill="none" stroke="#B46C4B" stroke-width="5" stroke-linecap="round"/>
+<!-- Andaime no trecho em montagem: a relação está sendo construída, com cuidado. -->
+<path d="M607 258v-76m29 76v-76m-36 18h43m-43 23h43m-43 23h43m-36-46 29 23m-29 0 29 23" fill="none" stroke="#B46C4B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M613 171h15v10h-15zm19-6h13v16h-13z" fill="#C9B99F" stroke="#263746" stroke-width="2"/>
+<!-- Água sob o arco e três pontos de ligação: negócio, Áurea, cliente. -->
+<path d="M280 391c24-10 46 10 70 0s46 10 70 0 46 10 70 0 46 10 70 0M321 414h120" fill="none" stroke="#B46C4B" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<circle cx="122" cy="246" r="7" fill="#B46C4B"/><circle cx="383" cy="246" r="7" fill="#B46C4B"/><circle cx="644" cy="246" r="7" fill="#B46C4B"/>
+</svg>

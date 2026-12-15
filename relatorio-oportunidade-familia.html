@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visão de negócio — plataforma digital modular</title>
+<style>
+:root{--ink:#282A2B;--muted:#555B60;--paper:#F6F0E6;--white:#FFFCF7;--copper:#8C4F38;--copper-bright:#B46C4B;--line:#D9CFBF;--navy:#263746;--dark:#282A2B;--pale:#EBE3D6;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.65 var(--sans)}.report{max-width:920px;margin:30px auto;background:var(--paper);box-shadow:0 18px 70px #25231d20}.cover{padding:58px 70px 52px;background:var(--dark);color:#f6f3ed;position:relative;overflow:hidden}.cover:after{content:'✳';position:absolute;right:48px;top:15px;font-size:190px;line-height:1;color:#B46C4B14}.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#D6A48E;font-weight:bold}.cover h1{font:500 45px/1.13 var(--serif);max-width:700px;margin:23px 0 15px;letter-spacing:-.5px}.cover h1 em{color:#D6A48E;font-weight:normal}.cover p{max-width:610px;color:#d0cec5;font-size:14px;margin:0}.cover-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:33px;color:#aaa99f;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.cover-meta span+span:before{content:'·';color:#B46C4B;margin-right:18px}.body{padding:0 70px 55px}.lede{font:500 21px/1.5 var(--serif);padding:29px 0 26px;border-bottom:1px solid var(--line)}.lede strong{color:#8C4F38}.section{padding:28px 0;border-bottom:1px solid var(--line)}.section:last-child{border-bottom:0}.section-head{display:flex;gap:16px;align-items:baseline;margin-bottom:16px}.section-no{font:italic 15px var(--serif);color:var(--copper)}h2{font:500 27px/1.2 var(--serif);margin:0}h3{font:600 14px var(--sans);margin:17px 0 5px}p{margin:0 0 10px;color:#5e5d57;font-size:12px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.tile{padding:15px 15px 14px;background:var(--white);border:1px solid #e7e2d8;min-height:124px}.tile .icon{font-size:17px;color:var(--copper)}.tile strong{display:block;font:500 16px var(--serif);margin:5px 0}.tile p{font-size:10px;margin:0}.callout{margin:16px 0 0;background:#EBE3D6;border-left:3px solid var(--copper);padding:12px 15px;color:#5e5748;font-size:11px}.callout strong{color:#342f25}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.phase{border-top:2px solid var(--copper);padding:12px 12px 10px;background:#EBE3D6}.phase small{font-size:8px;letter-spacing:.14em;color:#90784f;text-transform:uppercase;font-weight:bold}.phase strong{display:block;font:500 16px var(--serif);margin:5px 0}.phase p{font-size:10px;margin:0}.plans{width:100%;border-collapse:collapse;font-size:10px;margin-top:13px}.plans th{background:#2d2c28;color:#f7f4ed;text-align:left;padding:10px 9px;font-weight:600}.plans td{vertical-align:top;padding:10px 9px;border-bottom:1px solid var(--line);background:var(--white)}.plans tr:nth-child(even) td{background:#EBE3D6}.plans .money{white-space:nowrap;font-weight:bold;color:#38352e}.plans .highlight td{background:#E7DFD2}.plans b{color:#413826}.plan-sub{display:block;font-weight:normal;color:#77736a;font-size:9px;margin-top:3px}.small{font-size:9px;color:#77736a}.cost-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.cost{background:var(--white);padding:11px;border:1px solid #e8e3d9}.cost small{font-size:8px;color:#8a7857;letter-spacing:.1em;text-transform:uppercase}.cost strong{display:block;font:500 18px var(--serif);margin:4px 0}.cost span{font-size:9px;color:#77736a}.hostbox{background:#292823;color:#f7f4ed;padding:18px 20px;margin:14px 0}.hostbox h3{margin:0 0 9px;color:#D6A48E;font:500 19px var(--serif)}.hostbox p,.hostbox li{color:#d3d0c6;font-size:10px}.hostbox ul{margin:8px 0 0;padding-left:17px}.price-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.price-option{background:#fff;padding:11px;border:1px solid var(--line)}.price-option small{font-size:8px;letter-spacing:.12em;color:#8C4F38;text-transform:uppercase}.price-option strong{display:block;font:500 17px var(--serif);margin:3px 0}.price-option span{font-size:9px;color:#6f6c65}.alert{background:#f4ead2;border:1px solid #e2d1a7;padding:12px 14px;font-size:10px;color:#5f5138;margin-top:12px}.alert strong{color:#392f1e}.sources{padding-top:18px;border-top:1px solid var(--line);font-size:9px;color:#77736a}.sources a{color:#72603d;overflow-wrap:anywhere}.footer{padding:18px 70px;background:var(--pale);color:#858176;display:flex;justify-content:space-between;gap:12px;font-size:8px;letter-spacing:.1em;text-transform:uppercase}.tag{display:inline-block;padding:3px 7px;background:#E7DFD2;color:#263746;font-size:8px;letter-spacing:.06em;text-transform:uppercase;font-weight:bold;margin-bottom:8px}.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.risk{background:var(--white);padding:12px;border:1px solid var(--line)}.risk strong{font:500 15px var(--serif);display:block;margin-bottom:3px}.risk p{font-size:9px;margin:0}@media(max-width:700px){.report{margin:0;box-shadow:none}.cover{padding:39px 25px 32px}.cover h1{font-size:37px}.cover:after{right:5px;font-size:130px}.body{padding:0 25px 35px}.footer{padding:15px 25px;display:block}.footer span{display:block;margin:4px 0}.grid-3,.roadmap{grid-template-columns:1fr}.cost-strip{grid-template-columns:1fr 1fr}.plans{font-size:8px}.plans th,.plans td{padding:7px 5px}.price-options{grid-template-columns:1fr}.section-head{gap:10px}h2{font-size:24px}}@media print{body{background:#fff}.report{margin:0;max-width:none;box-shadow:none}.cover{print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:46px 56px}.body{padding:0 56px 30px}.section{break-inside:avoid}.plans{break-inside:avoid}.footer{print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:14px 56px}.tile,.phase,.cost,.hostbox,.callout,.alert{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4;margin:10mm}}
+.section .table-scroll{width:100%;overflow-x:auto}.report-logo{display:block;width:min(205px,70%);height:auto;margin:0 0 22px;background:#F6F0E6;padding:5px 9px}.monthly-report-table{width:100%;min-width:650px;border-collapse:collapse;font-size:9px}.monthly-report-table th,.monthly-report-table td{padding:8px 7px;border:1px solid var(--line);text-align:right;white-space:nowrap}.monthly-report-table thead th{background:var(--dark);color:#F6F0E6;text-align:left}.monthly-report-table tbody th{text-align:left;background:#EBE3D6}.monthly-report-table td{background:#FFFCF7;color:#555B60}@media(max-width:700px){.monthly-report-table{font-size:8px}.monthly-report-table th,.monthly-report-table td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<article class="report">
+<header class="cover">
+  <img src="public/aurea-logo-ponte.svg" alt="Áurea — A ponte entre negócios e pessoas" class="report-logo">
+  <div class="kicker">Proposta de negócio · versão para conversa em família</div>
+  <h1>Do toque na placa a uma experiência <em>digital de verdade.</em></h1>
+  <p>Uma plataforma acessível e modular para pequenos negócios — começando por presença online e QR/NFC, com cardápio em realidade aumentada como diferencial para restaurantes.</p>
+  <div class="cover-meta"><span>Marília, SP</span><span>15 dezembro 2026</span><span>Em validação — não é promessa de vendas</span></div>
+</header>
+<div class="body">
+  <div class="lede">A oportunidade não é vender <strong>“mais um site”</strong>. É organizar o caminho entre a descoberta do negócio, a escolha do cliente e o contato — com uma placa física que leva a uma experiência digital própria.</div>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">01</span><h2>A ideia em poucas linhas</h2></div>
+    <p>O comerciante escolhe um segmento ou combina vários — restaurante, lanchonete, mercadinho, moda, barbearia, serviços — e seleciona as ferramentas que realmente usa. Antes de contratar, vê uma prévia visual personalizada e um preço claro. Depois do pagamento, envia as informações e os materiais; a equipe configura, testa e publica o que estiver pronto.</p>
+    <div class="grid-3">
+      <div class="tile"><span class="icon">⌁</span><strong>Uma porta de entrada</strong><p>Uma placa NFC + QR em cada plano conecta o espaço físico ao site, cardápio ou contato do negócio.</p></div>
+      <div class="tile"><span class="icon">✳</span><strong>Uma solução por segmento</strong><p>Loja não recebe um fluxo de delivery por padrão. Um negócio misto pode combinar módulos sem pagar duas vezes pelos itens compartilhados.</p></div>
+      <div class="tile"><span class="icon">◉</span><strong>Um diferencial demonstrável</strong><p>Restaurantes podem mostrar pratos em 3D/AR no celular. O modelo é aproximado e depende da qualidade do vídeo.</p></div>
+    </div>
+    <div class="callout"><strong>Posicionamento honesto:</strong> cardápio digital e AR já existem. A oportunidade está em empacotar placa, presença, atendimento local e recursos por segmento em uma oferta simples e acessível — não em afirmar que ninguém fez AR antes.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">02</span><h2>Por que pode ter futuro</h2></div>
+    <p>Pequenos negócios costumam ter informações espalhadas entre redes sociais, links, cardápios e mensagens. Uma experiência bem organizada pode facilitar que o cliente encontre o produto, entenda a oferta e fale com a empresa. QR/NFC conecta o balcão ou a mesa à presença digital; modelos prontos e um fluxo repetível podem reduzir o custo de implantação quando a operação cresce.</p>
+    <div class="grid-3">
+      <div class="tile"><strong>Entrada sem projeto de milhares de reais</strong><p>Uma oferta padronizada pode ser mais acessível que um site feito sob medida, mantendo implantação e suporte transparentes.</p></div>
+      <div class="tile"><strong>Receita recorrente</strong><p>Hospedagem, manutenção e ferramentas contínuas podem gerar mensalidade — desde que o cliente veja valor e o suporte seja controlado.</p></div>
+      <div class="tile"><strong>Expansão por módulos</strong><p>Restaurantes primeiro; depois varejo, mercados, beleza e serviços. Pedidos, cozinha, agenda e IA só entram quando construídos e testados.</p></div>
+    </div>
+    <div class="callout"><strong>O diferencial defensável precisa ser serviço e execução:</strong> onboarding simples, modelos bons, atualização confiável e relacionamento local. A AR sozinha pode ser copiada; atendimento e processo bem feitos são mais difíceis de replicar.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">03</span><h2>Como vira produto</h2></div>
+    <div class="roadmap">
+      <div class="phase"><small>1 · Pré-venda</small><strong>Escolha e prévia</strong><p>Segmento(s), cores, estilo e ferramentas. O site mostra dados fictícios e um total de implantação + mensalidade antes do pagamento.</p></div>
+      <div class="phase"><small>2 · Onboarding</small><strong>Configurar</strong><p>Cliente paga, envia dados, imagens e vídeos. AR é revisada manualmente; vídeo ruim volta para correção.</p></div>
+      <div class="phase"><small>3 · Publicação</small><strong>Usar e evoluir</strong><p>Publica-se apenas o que está pronto. Começa com site, vitrine e WhatsApp; painel, cozinha e pedidos entram por fases.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px">AR pelo celular do visitante; VR Box não é o foco. Prazo de referência para vídeo válido: até 5 dias úteis após aprovação, meta interna de 3. Sem taxa de urgência na campanha não significa entrega instantânea ou ilimitada.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">04</span><h2>Planos acessíveis para testar</h2></div>
+    <p>Uma plaquinha física NFC + QR por estabelecimento vem em todos os planos. Valores promocionais pressupõem permanência inicial de 12 meses; domínio próprio e frete fora da região são informados antes da contratação.</p>
+    <table class="plans">
+      <thead><tr><th>Plano</th><th>Implantação</th><th>Mensalidade</th><th>O que resolve</th><th>Total 1º ano</th></tr></thead>
+      <tbody>
+        <tr><td><b>Essencial</b><span class="plan-sub">Começar</span></td><td class="money">R$ 59,90</td><td class="money">R$ 39,90</td><td>Placa; página modelo; até 5 itens; WhatsApp, horário, mapa e redes.</td><td class="money">R$ 538,70</td></tr>
+        <tr><td><b>Vitrine</b><span class="plan-sub">Expor</span></td><td class="money">R$ 99,90</td><td class="money">R$ 59,90</td><td>Essencial + catálogo de 30 itens, categorias, fotos e contato/pedidos por WhatsApp.</td><td class="money">R$ 818,70</td></tr>
+        <tr><td><b>Multi</b><span class="plan-sub">Combinar</span></td><td class="money">R$ 149,90</td><td class="money">R$ 79,90</td><td>Essencial + até duas áreas de negócio no mesmo site e 30 itens somados.</td><td class="money">R$ 1.108,70</td></tr>
+        <tr class="highlight"><td><b>Menu AR</b><span class="plan-sub">Diferenciar</span></td><td class="money">R$ 249,90</td><td class="money">R$ 129,90</td><td>Cardápio até 30 itens; 1 prato AR inicial + 2 bônus nos primeiros 6 meses.</td><td class="money">R$ 1.808,70</td></tr>
+        <tr><td><b>Operação</b><span class="plan-sub">Futuro</span></td><td colspan="2">Preço após validação</td><td colspan="2">Painel completo, pedidos integrados, cozinha e delivery; ainda não vender como pronto.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Campanha de fundadores:</strong> sem cobrança separada por urgência ou pelos bônus descritos durante 6 meses. Cotas definidas por plano; se o cliente exceder o fluxo incluído, alinhar prazo/capacidade sem taxa surpresa. Revisar a política antes de renovar, não aumentar no meio do contrato sem aviso.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">05</span><h2>Custos e viabilidade — estimativas, não cotação</h2></div>
+    <p>A conta usa trabalho a R$ 30/h, placa NFC + QR estimada em R$ 16,90, embalagem, configuração e suporte limitado. Também reserva R$ 10 por cliente/mês para ferramentas/administração e usa 4% como hipótese de taxa de pagamento. O custo unitário abaixo rateia R$ 3,25/mês de hospedagem, considerando 20 clientes; a conta mensal mais abaixo substitui esse rateio pela renovação inteira estimada de R$ 64,99/mês. Essa renovação e a taxa precisam ser confirmadas. Não inclui impostos reais, marketing, desenvolvimento, cancelamentos ou retirada do dono.
+    </p>
+    <div class="cost-strip">
+      <div class="cost"><small>Essencial</small><strong>R$ 251,40</strong><span>custo estimado por cliente no 1º ano, com hospedagem rateada</span></div>
+      <div class="cost"><small>Vitrine</small><strong>R$ 397,70</strong><span>custo estimado por cliente no 1º ano, com hospedagem rateada</span></div>
+      <div class="cost"><small>Multi</small><strong>R$ 492,30</strong><span>custo estimado por cliente no 1º ano, com hospedagem rateada</span></div>
+      <div class="cost"><small>Menu AR</small><strong>R$ 752,30</strong><span>custo estimado por cliente no 1º ano, com hospedagem rateada</span></div>
+    </div>
+    <div class="callout"><strong>Por que um cliente pode aparecer no vermelho no 1º ano?</strong> O faturamento anual soma implantação + 12 mensalidades, mas a hospedagem é compartilhada. Com poucos clientes, o modelo troca a parcela rateada pelo custo integral da renovação anual (R$ 779,88). O “saldo” é contribuição estimada, não lucro líquido. Para comparar, use a simulação de 1, 5 e 10 clientes no site da apresentação.</div>
+    <h3 style="margin-top:20px">Após a implantação: saldo mensal recorrente</h3>
+    <p>Esta tabela deixa fora a implantação, que é cobrada uma vez. Considera mensalidade menos suporte, reserva administrativa e taxa estimada de 4%, e desconta uma única hospedagem fixa de R$ 64,99/mês.</p>
+    <div class="table-scroll"><table class="monthly-report-table"><thead><tr><th>Plano</th><th>Mensalidade</th><th>Custo/cliente<br>sem hospedagem</th><th>Clientes para ficar positivo</th><th>Saldo no mínimo<br>por mês</th><th>Saldo com 5<br>por mês</th><th>Saldo com 10<br>por mês</th></tr></thead><tbody>
+      <tr><th>Essencial</th><td>R$ 39,90</td><td>R$ 15,10</td><td>3 clientes</td><td>R$ 9,41</td><td>R$ 59,01</td><td>R$ 183,01</td></tr>
+      <tr><th>Vitrine</th><td>R$ 59,90</td><td>R$ 25,15</td><td>2 clientes</td><td>R$ 4,51</td><td>R$ 108,76</td><td>R$ 282,51</td></tr>
+      <tr><th>Multi</th><td>R$ 79,90</td><td>R$ 31,45</td><td>2 clientes</td><td>R$ 31,91</td><td>R$ 177,26</td><td>R$ 419,51</td></tr>
+      <tr><th>Menu AR</th><td>R$ 129,90</td><td>R$ 34,95</td><td>1 cliente</td><td>R$ 29,96</td><td>R$ 409,76</td><td>R$ 884,51</td></tr>
+    </tbody></table></div>
+    <p class="small">“Positivo” aqui quer dizer que mensalidades pagam a hospedagem estimada e custos recorrentes listados; ainda faltam tributos e despesas não cotadas. Se a hospedagem for paga pelo cliente ou o custo/renovação mudar, os resultados mudam também.</p>
+    <h3 style="margin-top:20px">E se houver desconto na implantação?</h3>
+    <p>60% de desconto significa que o cliente paga 40% do preço de tabela. Os valores abaixo são pagos uma única vez. A implantação descontada fica abaixo dos custos diretos estimados; no Menu AR, o preço integral também fica abaixo da estimativa atual, então é melhor rever a cota de modelos ou o preço antes de ofertar.</p>
+    <div class="table-scroll"><table class="monthly-report-table"><thead><tr><th>Plano</th><th>Implantação tabela</th><th>Custo direto estimado*</th><th>60% off</th><th>70% off</th><th>80% off</th></tr></thead><tbody>
+      <tr><th>Essencial</th><td>R$ 59,90</td><td>R$ 28,80</td><td>R$ 23,96</td><td>R$ 17,97</td><td>R$ 11,98</td></tr>
+      <tr><th>Vitrine</th><td>R$ 99,90</td><td>R$ 52,90</td><td>R$ 39,96</td><td>R$ 29,97</td><td>R$ 19,98</td></tr>
+      <tr><th>Multi</th><td>R$ 149,90</td><td>R$ 69,90</td><td>R$ 59,96</td><td>R$ 44,97</td><td>R$ 29,98</td></tr>
+      <tr><th>Menu AR</th><td>R$ 249,90</td><td>R$ 283,90</td><td>R$ 99,96</td><td>R$ 74,97</td><td>R$ 49,98</td></tr>
+    </tbody></table></div>
+    <p class="small">*Placa/embalagem, configuração e trabalho estimado nos modelos AR; não inclui taxa de pagamento. Desconto pode ser investimento para conseguir pilotos, mas deve ser limitado por vagas, prazo e escopo. Recuperar a diferença com mensalidades depende de retenção e não é garantido.</p>
+    <div class="callout"><strong>Escala ilustrativa, não previsão:</strong> com 20 clientes — 10 Essencial, 6 Vitrine, 2 Multi e 2 Menu AR — entram R$ 1.178/mês em mensalidades. Depois dos custos recorrentes sem hospedagem (estimados em R$ 434,70) e de uma hospedagem fixa de R$ 64,99, sobrariam cerca de R$ 678,31/mês antes de impostos reais, marketing, desenvolvimento, cancelamentos e retirada do dono. A implantação estimada no início soma R$ 1.998, antes dos custos de implantação.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">06</span><h2>Hostinger Unlimited: leitura do carrinho</h2></div>
+    <p>Os valores abaixo são os que aparecem nas capturas enviadas. O preço “por mês” é uma média do contrato, não necessariamente uma mensalidade renovável durante todo o prazo.</p>
+    <div class="price-options">
+      <div class="price-option"><small>12 meses · CUPONOMIA</small><strong>R$ 226,69 no total</strong><span>Média exibida: R$ 18,89/mês. É a opção mais prudente para testar por um ano.</span></div>
+      <div class="price-option"><small>24 meses · CUPONOMIA</small><strong>R$ 366,98 no total</strong><span>Média exibida: R$ 15,29/mês. Paga dois anos de uma vez ou parcela conforme checkout.</span></div>
+      <div class="price-option"><small>48 meses · MIGRA20</small><strong>R$ 537,22 no total</strong><span>Média exibida: R$ 11,19/mês. Menor média, maior compromisso. A parcela que você viu (R$ 44,84) difere ligeiramente de R$ 537,22 ÷ 12; confirme o total final antes de pagar.</span></div>
+    </div>
+    <div class="hostbox">
+      <h3>Como provavelmente será cobrado</h3>
+      <p>O valor “R$ 18,89/mês” mostrado para 12 meses é a média do total do período (R$ 226,69 ÷ 12), não evidência de que o cartão será cobrado mensalmente. A captura não permite confirmar se o total será cobrado à vista ou parcelado; no último passo, confira o total no cartão, número de parcelas, juros e recorrência. Vale o resumo final do checkout. Depois do período promocional, sua captura indica renovação a R$ 64,99/mês, cobrada a cada 12 meses — equivalente a cerca de R$ 779,88 por ano, se essa condição permanecer. O carrinho também inclui “Hostinger Ecommerce” grátis por um ano; trate isso como um recurso temporário do ecossistema Hostinger, não como prova de que nossa plataforma multiempresa, o painel e a AR estarão prontos.</p>
+      <ul><li>Em 12 meses: escolha se a prioridade é testar o negócio e limitar compromisso.</li><li>Em 48 meses: só faz sentido se nome, produto e necessidade de hospedagem já estiverem validados; reserve o custo da renovação futura.</li><li>O domínio `menuaurea.com` está grátis por 1 ano na captura e depois aparece a R$ 94,99/ano. Um `.com.br` no Registro.br custa R$ 40/ano.</li></ul>
+    </div>
+    <p>Unlimited lista sites ilimitados (sujeito à política de uso justo), 50 GB NVMe e backups diários; mas todos os sites compartilham os recursos da conta. A documentação atual da Hostinger informa, para a versão correspondente, 50 GB, 3 GB de RAM, 2 CPUs e 150 bancos de dados. Confira a versão do plano no hPanel: limites variam conforme a data de compra. Fonte oficial: <a href="https://www.hostinger.com/support/10717644-new-web-and-cloud-hosting-limits-at-hostinger/">limites da Hostinger</a>.</p>
+    <p><strong>Quantos sites?</strong> A Hostinger não promete um número prático universal além da indicação “ilimitado” sob uso justo. Para o piloto, planejar 5–10 sites simples e de pouco tráfego, medir CPU, bancos, armazenamento e lentidão, e aumentar aos poucos é uma recomendação conservadora — não um limite oficial. Sites institucionais, páginas estáticas e pequenos WordPress são os melhores candidatos. Não usar a conta como arquivo de vídeos originais de pratos.</p>
+    <p><strong>Serve para toda a plataforma?</strong> Serve como começo para o site institucional e demonstrações. Não é, sozinho, uma arquitetura robusta para autenticação multiempresa, atualizações em tempo real, processamento e armazenamento de vídeos grandes. O sistema comercial vai precisar separar banco, armazenamento, contas e backups. A conta de hospedagem também concentra o risco de todos os sites; o contrato atribui ao titular responsabilidades de segurança e conteúdo, portanto confirme com a Hostinger as regras para hospedar sites de clientes pagos antes de vender esse serviço.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-no">07</span><h2>Plano de validação sem apostar alto</h2></div>
+    <div class="roadmap">
+      <div class="phase"><small>Primeiro</small><strong>5 conversas</strong><p>Mostrar a prévia e entender o que comerciantes realmente pagariam. Não comprar quatro anos antes da validação.</p></div>
+      <div class="phase"><small>Depois</small><strong>3 pilotos</strong><p>Entregar sites/placas e testar um prato AR num restaurante. Medir tempo, regravações e uso.</p></div>
+      <div class="phase"><small>Se validar</small><strong>Construir plataforma</strong><p>Adicionar painel, catálogo editável e automação. Pedidos/cozinha só quando funcionarem ponta a ponta.</p></div>
+    </div>
+    <div class="alert"><strong>Importante para apresentar à família:</strong> a ideia tem potencial, mas não é uma receita garantida nem uma tecnologia inédita. O protótipo atual é uma página demonstrativa: ainda não calcula orçamento real, recebe pagamento, salva dados, cria sites de clientes automaticamente ou processa AR. O investimento proposto agora é para validar a oferta e o processo, não para prometer uma plataforma pronta.</div>
+  </section>
+  <div class="sources">Fontes: <a href="https://www.hostinger.com/br/precos">preços Hostinger</a> · <a href="https://www.hostinger.com/support/10717644-new-web-and-cloud-hosting-limits-at-hostinger/">limites técnicos Hostinger</a> · <a href="https://www.hostinger.com/br/legal/contrato-de-hospedagem">contrato de hospedagem</a> · <a href="https://registro.br/dominio/">Registro.br</a>. Valores de checkout baseados nas capturas do usuário; cotações podem mudar.</div>
+</div>
+<footer class="footer"><span>Visão de negócio · documento de discussão</span><span>Nome e preços ainda sujeitos a validação</span></footer>
+</article>
+</body>
+</html>

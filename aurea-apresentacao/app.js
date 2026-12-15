@@ -57,3 +57,39 @@ loopToggle?.addEventListener('click', () => {
   loopToggle.setAttribute('aria-pressed', String(paused));
   loopToggle.innerHTML = paused ? 'Retomar movimento <span>▶</span>' : 'Pausar movimento <span>Ⅱ</span>';
 });
+
+const profitPlans = {
+  essencial: { setup: 59.90, monthly: 39.90, yearCost: 251.40 },
+  vitrine: { setup: 99.90, monthly: 59.90, yearCost: 397.70 },
+  multi: { setup: 149.90, monthly: 79.90, yearCost: 492.30 },
+  menuar: { setup: 249.90, monthly: 129.90, yearCost: 752.30 }
+};
+const profitButtons = [...document.querySelectorAll('.profit-controls [data-client-count]')];
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const renewalPerYear = 64.99 * 12;
+const hostingShareAlreadyInUnitCost = 3.25 * 12;
+function updateProfit(count) {
+  document.querySelectorAll('.profit-card[data-profit-plan]').forEach((card) => {
+    const plan = profitPlans[card.dataset.profitPlan];
+    if (!plan) return;
+    const revenuePerClient = plan.setup + plan.monthly * 12;
+    const grossRevenue = revenuePerClient * count;
+    const serviceCost = (plan.yearCost - hostingShareAlreadyInUnitCost) * count;
+    const totalCost = serviceCost + renewalPerYear;
+    const contribution = grossRevenue - totalCost;
+    const contributionAfterHostShare = revenuePerClient - plan.yearCost + hostingShareAlreadyInUnitCost;
+    const breakEven = Math.max(1, Math.ceil(renewalPerYear / contributionAfterHostShare));
+    card.querySelector('[data-revenue]').textContent = brl.format(grossRevenue);
+    card.querySelector('[data-service-cost]').textContent = brl.format(serviceCost);
+    card.querySelector('[data-hosting-cost]').textContent = brl.format(renewalPerYear);
+    card.querySelector('[data-cost]').textContent = brl.format(totalCost);
+    card.querySelector('[data-profit]').textContent = brl.format(contribution);
+    card.querySelector('[data-breakeven]').textContent = String(breakEven);
+    card.classList.toggle('is-negative', contribution < 0);
+  });
+}
+profitButtons.forEach((button) => button.addEventListener('click', () => {
+  profitButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  updateProfit(Number(button.dataset.clientCount));
+}));
+updateProfit(1);
