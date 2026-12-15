@@ -340,3 +340,37 @@ body[data-theme="dark"] .logo-option.is-selected .logo-select{color:var(--ink)}
 .theme-toggle{font-size:12px}
 .theme-toggle b{font-size:11px}
 @media(max-width:650px){.eyebrow{font-size:11px}.theme-toggle b{font-size:10px}.profit-definition,.discount-explainer>p:first-of-type,.retention-note,.order-steps span,.profit-heading>p{font-size:13px}.loop-reel-note{font-size:10px}}
+
+/* Segment-specific plans replace the overlapping universal tiers. */
+.plan-status-note{margin:-12px 0 26px;padding:17px 20px;background:var(--white);border-left:4px solid var(--gold);color:var(--ink);font-size:14px;line-height:1.65}
+.plan-status-note b{color:var(--ink)}
+.area-package-card{padding:20px}
+.area-package-card h4{margin-top:13px}
+.area-package-features{padding-top:12px}
+.area-package-features li{padding-top:7px;padding-bottom:7px}
+.area-compare-wrap{margin-top:34px}
+.area-compare-wrap h3{font:500 27px var(--serif);margin-bottom:7px}
+.compare-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.area-compare-table{min-width:850px;font-size:13px}
+.area-compare-table caption.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.area-compare-table th[scope="col"]{min-width:180px;vertical-align:bottom}
+.area-compare-table th[scope="col"] small{display:block;margin-top:5px;font-size:12px;color:#F2EEE6}
+.area-compare-table th[scope="row"]{min-width:175px;background:#E8E3D9;color:var(--ink);text-align:left;vertical-align:top}
+.area-compare-table td{min-width:190px;text-align:left!important;vertical-align:top;line-height:1.55}
+.profit-card-head h4{font-size:18px;line-height:1.25}
+.profit-card-head [data-profit-price]{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+body[data-theme="dark"] .plan-status-note,body[data-theme="dark"] .area-compare-table th[scope="row"]{background:var(--white);color:var(--ink)}
+body[data-theme="dark"] .plan-status-note b{color:var(--ink)}
+@media(max-width:650px){
+  .plan-status-note{margin:-4px 0 18px;padding:14px;font-size:14px}
+  .area-package-card{padding:18px}
+  .area-package-features li{font-size:14px;line-height:1.55}
+  .area-compare-wrap h3{font-size:24px}
+  .compare-intro{font-size:13px}
+  .area-compare-table{min-width:790px;font-size:13px}
+  .area-compare-table th[scope="col"],.area-compare-table th[scope="row"]{min-width:155px}
+  .area-compare-table td{min-width:175px}
+  .profit-card-head h4{font-size:19px}
+}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.area-compare-table caption.sr-only{position:absolute}
