@@ -153,3 +153,9 @@ body[data-theme="dark"] .hero-visual img.bridge-concept{background:#171B1C}
 body[data-theme="dark"] .logo-preview{background:#171B1C;border-color:var(--line)}
 body[data-theme="dark"] .theme-toggle{color:var(--ink)}
 @media(max-width:650px){.palette-note{align-items:flex-start;flex-direction:column;gap:10px}.theme-toggle{padding:7px 9px}.theme-toggle b{font-size:9px}.logo-select{width:100%}}
+.template-roadmap{margin-top:12px;padding:17px 19px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);font-size:11px;line-height:1.7;color:var(--muted)}
+.template-roadmap b{color:var(--ink)}
+.sample-nav span b{color:var(--copper);font-weight:700}
+@media(max-width:650px){.sample-nav span{display:block!important;font-size:6px;white-space:nowrap}.sample-nav button{display:none!important}}
+body[data-theme="dark"] .template-roadmap{background:var(--white);color:var(--muted);border-color:var(--line);border-left-color:var(--gold)}
+body[data-theme="dark"] .template-roadmap b{color:var(--ink)}

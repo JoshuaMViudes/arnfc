@@ -1,6 +1,6 @@
 # Áurea — estúdio digital
 
-Protótipo responsivo para apresentar uma solução de presença digital a pequenos negócios. O ponto de partida veio da ideia discutida no chat: não vender um plano chamado “Delivery” para todos, mas organizar as soluções por necessidade e adaptar a experiência para cada segmento.
+Projeto Áurea: proposta de estúdio digital para pequenos negócios, começando por uma placa física NFC + QR obrigatória que conduz a uma vitrine própria e ao contato direto. A intenção é gerar receita com a implantação da placa e mensalidades acessíveis de sites/catálogos por segmento, ampliadas por funções úteis; o retorno precisa ser validado em pilotos, sem prometer mais vendas. O site atual é uma apresentação e protótipo estático — não é ainda um construtor multiempresa operacional.
 
 ## Rodar localmente
 
@@ -22,15 +22,15 @@ Abra `http://localhost:4173`. Para hospedar como site estático, publique a raiz
 
 ## Planos em revisão
 
-A apresentação detalhada em `aurea-apresentacao/` agora separa três níveis gerais cumulativos (R$29,90 / R$49,90 / R$79,90 por mês) e pacotes alternativos para alimentação, varejo, serviços e negócios mistos. A configuração assistida é uma opção de R$39,90 uma vez e pode ser isenta nos pilotos; a placa física NFC + QR é opcional e estimada em R$49,90, sujeita a cotação. São hipóteses de planejamento, não uma oferta comercial aprovada. O simulador permite comparar cenários com e sem cobrar a implantação. Checkout, pedidos integrados, painel, agenda automática e KDS não estão disponíveis.
+A apresentação detalhada em `aurea-apresentacao/` contém níveis gerais e pacotes alternativos por segmento. Nova direção de planejamento: uma placa física NFC + QR passa a ser obrigatória por site parceiro (estimativa provisória de R$49,90 + frete; custo de fornecedor ainda não cotado), e “Avaliar” deve aparecer entre as primeiras opções de cada site, abrindo diretamente o perfil público do parceiro. A assistência de configuração segue opcional. Está prevista uma experiência guiada de criação, inspirada na facilidade de escolha do Wix, com pelo menos 20 layouts distintos para cada nicho inicial; ainda não foi implementada. Checkout, painel, agenda automática e KDS continuam futuros. Os valores e a viabilidade são hipóteses, não oferta aprovada; a margem não inclui ainda o custo real da placa.
 
 O relatório estratégico anterior está em [`relatorio-oportunidade-familia.html`](relatorio-oportunidade-familia.html). A pesquisa e as premissas atualizadas para Marília estão em [`aurea-apresentacao/relatorio-mercado-marilia.md`](aurea-apresentacao/relatorio-mercado-marilia.md).
 
 ## Identidade e custos
 
-**Descrição curta:** A Áurea é um estúdio digital de Marília que ajuda negócios locais a organizar sua presença online com clareza, cuidado visual e soluções acessíveis ao momento de cada um — do primeiro catálogo ao cardápio de um restaurante.
+**Descrição curta:** A Áurea é um estúdio digital de Marília que parte de uma placa NFC + QR obrigatória e cria uma vitrine própria para cada parceiro, com link de avaliação em destaque, catálogo e contato. Mensalidades e funções complementares são a receita recorrente planejada; isso ainda precisa ser validado com comerciantes e custos reais.
 
-**Assinatura:** “A ponte entre negócios e pessoas”. A proposta cromática usa azul-marinho `#263746`, carvão `#282a2b`, marfim `#f6f0e6`, pedra `#c9b99f` e cobre `#b46c4b` (com uma variação escura para textos pequenos), sem verde. A logo foi simplificada para uma ponte de calçamento vista de cima, com um trecho em obra e o nome sobre o tabuleiro — ainda é uma direção visual proposta, não uma cor que a usuária confirmou ter escolhido. O azul comunica confiança e estrutura; o cobre traz calor humano e ofício; marfim e pedra mantêm o conjunto acessível e remetem à alvenaria da ponte. CTAs e benefícios são priorizados com hierarquia clara, sem inventar avaliações ou escassez. Os preços e os resultados da viabilidade são hipóteses para discussão; confira os detalhes e limites no próprio site antes de tratar como proposta comercial.
+**Assinatura:** “A ponte entre negócios e pessoas”. Paleta definida para o protótipo: marfim `#F6F2EA`, branco quente `#FFFCF6`, carvão `#252A2B`, azul-petróleo `#26363A`, dourado fosco `#AE9365` e terracota `#A65F46`, com modo claro/escuro. O portal planejado terá no mínimo 20 layouts por nicho e avaliação em destaque; hierarquia, legibilidade, acessibilidade e confiança serão critérios de design a testar — não alegações comprovadas de conversão. Preços e viabilidade continuam hipóteses.
 
 ## Arquivos
 

@@ -49,13 +49,15 @@ if(track){const first=track.querySelector('.loop-group');while(track.querySelect
 toggle?.addEventListener('click',()=>{const paused=reel.classList.toggle('loop-paused');toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=paused?'Retomar movimento <span>▶</span>':'Pausar movimento <span>Ⅱ</span>'});
 // Annual contribution model: setup labor and its fee only enter when the optional service is charged.
 const profitButtons=$$('.profit-controls [data-client-count]'),setupButtons=$$('.profit-mode [data-setup-mode]');
-const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}),hostingAnnual=64.99*12,toolsMonthly=10,feeRate=.04,assistedSetupPrice=39.90,assistedSetupMinutes=20,workRate=30;
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}),hostingAnnual=64.99*12,toolsMonthly=10,feeRate=.04,requiredPlatePrice=49.90,assistedSetupPrice=39.90,assistedSetupMinutes=20,workRate=30;
 let selectedClients=1,chargeSetup=false;
 function updateSetupEquivalent(){
   const output=$('#setup-equivalent');if(!output)return;
-  const oneTime=chargeSetup?assistedSetupPrice*selectedClients:0;
+  const plateTotal=requiredPlatePrice*selectedClients;
+  const assistanceTotal=chargeSetup?assistedSetupPrice*selectedClients:0;
+  const oneTime=plateTotal+assistanceTotal;
   const monthly=oneTime/12,perClient=monthly/selectedClients;
-  output.textContent=`${selectedClients} ${selectedClients===1?'cliente selecionado':'clientes selecionados'}: implantação cobrada uma vez ${brl.format(oneTime)} — equivalente a ${brl.format(monthly)}/mês no primeiro ano (${brl.format(perClient)} por cliente/mês). ${chargeSetup?'A partir do segundo ano, sem nova implantação, esse equivalente deixa de ser cobrado.':'Sem cobrança de implantação neste cenário.'}`;
+  output.textContent=`${selectedClients} ${selectedClients===1?'cliente selecionado':'clientes selecionados'}: placa NFC + QR obrigatória ${brl.format(plateTotal)} uma vez${chargeSetup?` + implantação assistida ${brl.format(assistanceTotal)} uma vez`:''}; total único estimado ${brl.format(oneTime)} (frete não incluído), equivalente a ${brl.format(monthly)}/mês no primeiro ano (${brl.format(perClient)} por cliente/mês). Valores da placa ainda sujeitos a cotação.`;
 }
 function updateProfit(){
   $$('.profit-card[data-profit-plan]').forEach(card=>{
