@@ -22,7 +22,9 @@ Abra `http://localhost:4173`. Para hospedar como site estático, publique a raiz
 
 ## Planos em revisão
 
-A tabela visível é uma proposta inicial, não preço comercial final. O relatório estratégico atualizado, com custos, campanha de lançamento e análise do plano Hostinger, está em [`relatorio-oportunidade-familia.html`](relatorio-oportunidade-familia.html). Todas as opções propostas incluem uma placa NFC + QR por estabelecimento. O protótipo ainda não entrega painel, pedidos, publicação automática ou AR; essas funções não devem ser vendidas como prontas.
+A apresentação detalhada em `aurea-apresentacao/` agora separa três níveis gerais cumulativos (R$29,90 / R$49,90 / R$79,90 por mês) e pacotes alternativos para alimentação, varejo, serviços e negócios mistos. A configuração assistida é uma opção de R$39,90 uma vez e pode ser isenta nos pilotos; a placa física NFC + QR é opcional e estimada em R$49,90, sujeita a cotação. São hipóteses de planejamento, não uma oferta comercial aprovada. O simulador permite comparar cenários com e sem cobrar a implantação. Checkout, pedidos integrados, painel, agenda automática e KDS não estão disponíveis.
+
+O relatório estratégico anterior está em [`relatorio-oportunidade-familia.html`](relatorio-oportunidade-familia.html). A pesquisa e as premissas atualizadas para Marília estão em [`aurea-apresentacao/relatorio-mercado-marilia.md`](aurea-apresentacao/relatorio-mercado-marilia.md).
 
 ## Identidade e custos
 
@@ -39,5 +41,6 @@ A tabela visível é uma proposta inicial, não preço comercial final. O relat�
 - `public/aurea-logo-ponte-inversa.svg` e `public/aurea-logo-ponte-monocromatica.svg` — versões para fundo escuro e impressão de uma cor.
 - `public/aurea-simbolo-ponte.svg` e as versões inversa/monocromática — símbolo isolado para avatar, favicon ou marca d’água.
 - `public/images/boutique-hero.jpg` — imagem editorial gerada para a demonstração visual.
-- `aurea-apresentacao/` — versão detalhada dos planos, hipóteses de custo, mercado de Marília, cobrança e renovação provisória.
-- `aurea-apresentacao/relatorio-mercado-marilia.md` — recorte de mercado, fontes, funil hipotético e riscos para a primeira prospecção local.
+- `aurea-apresentacao/` — apresentação de planejamento detalhada, pacotes gerais e por área, cálculo com/sem implantação, ideias de funções úteis e estudos vetoriais de logo.
+- `aurea-apresentacao/assets/aurea-logo-ponte.svg`, `aurea-logo-selo.svg` e `aurea-logo-arco.svg` — caminhos de identidade em SVG, com links de download na seção Logo da apresentação.
+- `aurea-apresentacao/relatorio-mercado-marilia.md` — recorte de mercado, fontes, funil hipotético, preços propostos, pagamentos, renovação e prioridades de produto.

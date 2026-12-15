@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" role="img" aria-labelledby="t d">
+<title id="t">Áurea — monograma-arco</title><desc id="d">Logotipo horizontal em estilo editorial com um A estilizado como arco de ponte.</desc>
+<rect width="860" height="250" fill="#F6F0E6"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M86 174 145 60l59 114M110 128h70" stroke="#263746" stroke-width="10"/>
+ <path d="M111 174c7-38 18-58 34-58s27 20 34 58" stroke="#B46C4B" stroke-width="4"/>
+ <path d="M74 186h142" stroke="#263746" stroke-width="2"/>
+</g>
+<text x="250" y="147" fill="#263746" font-family="Georgia, 'Times New Roman', serif" font-size="82" letter-spacing="5">Áurea</text>
+<path d="M256 172h333" stroke="#B46C4B" stroke-width="2"/><circle cx="603" cy="172" r="3" fill="#B46C4B"/>
+<text x="259" y="203" fill="#6C6259" font-family="Arial,sans-serif" font-size="13" letter-spacing="3.4">PRESENÇA DIGITAL LOCAL</text>
+</svg>

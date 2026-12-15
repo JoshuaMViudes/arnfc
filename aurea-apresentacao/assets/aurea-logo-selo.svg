@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+<title id="t">Áurea — selo de ofício</title><desc id="d">Selo antigo em tinta azul e cobre, com arco de ponte e a palavra Áurea.</desc>
+<rect width="640" height="360" fill="#F6F0E6"/>
+<circle cx="320" cy="166" r="125" fill="none" stroke="#263746" stroke-width="4"/>
+<circle cx="320" cy="166" r="111" fill="none" stroke="#B46C4B" stroke-width="1.6" stroke-dasharray="2 7"/>
+<path d="M221 194h198M239 186c9-52 42-81 81-81s72 29 81 81M263 190v-22m114 22v-22M250 168h140" fill="none" stroke="#263746" stroke-width="7" stroke-linecap="round"/>
+<path d="M263 188c11-35 30-52 57-52s46 17 57 52" fill="none" stroke="#B46C4B" stroke-width="3"/>
+<text x="320" y="236" text-anchor="middle" fill="#263746" font-family="Georgia,serif" font-size="49" letter-spacing="7">ÁUREA</text>
+<text x="320" y="272" text-anchor="middle" fill="#6C6259" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">NEGÓCIOS EM TRAVESSIA</text>
+<path d="M140 166h35M465 166h35" stroke="#B46C4B" stroke-width="2"/><circle cx="132" cy="166" r="3" fill="#B46C4B"/><circle cx="508" cy="166" r="3" fill="#B46C4B"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" role="img" aria-labelledby="title desc">
+<title id="title">Áurea — a ponte entre negócios e pessoas</title>
+<desc id="desc">Logotipo inspirado numa ponte antiga vista de cima: pedras de calçamento e linhas gravadas atravessam o nome Áurea.</desc>
+<g aria-hidden="true">
+  <!-- Tabuleiro visto de cima: pavimento de blocos, em linhas simples de gravura. -->
+  <path d="M28 75H1089V184H28Z" fill="#E7DFD2" stroke="#263746" stroke-width="2.2"/>
+  <path d="M28 89H1089M28 170H1089" fill="none" stroke="#C9B99F" stroke-width="2.2"/>
+  <path d="M45 76V89M77 76V89M110 76V89M143 76V89M176 76V89M209 76V89M242 76V89M275 76V89M308 76V89M341 76V89M374 76V89M407 76V89M440 76V89M473 76V89M506 76V89M539 76V89M572 76V89M605 76V89M638 76V89M671 76V89M704 76V89M737 76V89M770 76V89M803 76V89M836 76V89M869 76V89M902 76V89M935 76V89M968 76V89M1001 76V89M1034 76V89M1067 76V89" fill="none" stroke="#C9B99F" stroke-width="1.5"/>
+  <path d="M62 89V170M128 89V170M194 89V170M260 89V170M326 89V170M392 89V170M458 89V170M524 89V170M590 89V170M656 89V170M722 89V170M788 89V170M854 89V170M920 89V170M986 89V170M1052 89V170" fill="none" stroke="#C9B99F" stroke-width="1.6"/>
+  <path d="M45 170V184M77 170V184M110 170V184M143 170V184M176 170V184M209 170V184M242 170V184M275 170V184M308 170V184M341 170V184M374 170V184M407 170V184M440 170V184M473 170V184M506 170V184M539 170V184M572 170V184M605 170V184M638 170V184M671 170V184M704 170V184M737 170V184M770 170V184M803 170V184M836 170V184M869 170V184M902 170V184M935 170V184M968 170V184M1001 170V184M1034 170V184M1067 170V184" fill="none" stroke="#C9B99F" stroke-width="1.5"/>
+  <!-- O trecho em obra: junta interrompida, andaime visto de cima e uma pedra ainda por assentar. -->
+  <path d="M1045 67V48M1070 67V48M1039 49H1076M1045 49L1070 66M1070 49L1045 66" fill="none" stroke="#B46C4B" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1050 34h14v12h-14z" fill="#C9B99F" stroke="#263746" stroke-width="1.4"/>
+  <path d="M1090 72V187" stroke="#B46C4B" stroke-width="2" stroke-dasharray="4 5"/>
+  <!-- Plaqueta clara sobre o caminho: a ponte atravessa o nome sem perder leitura. -->
+  <path d="M307 95H838V166H307Z" fill="#F6F0E6" stroke="#263746" stroke-width="1.8"/>
+  <path d="M316 103H829M316 158H829" stroke="#C9B99F" stroke-width="1.2"/>
+</g>
+<text x="572" y="151" text-anchor="middle" fill="#263746" font-family="Georgia, 'Times New Roman', serif" font-size="55" letter-spacing="4">ÁUREA</text>
+<path d="M355 205H765" stroke="#B46C4B" stroke-width="2"/>
+<circle cx="337" cy="205" r="3" fill="#B46C4B"/><circle cx="783" cy="205" r="3" fill="#B46C4B"/>
+<text x="560" y="239" text-anchor="middle" fill="#6C6259" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="2.7">A PONTE ENTRE NEGÓCIOS E PESSOAS</text>
+</svg>

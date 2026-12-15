@@ -99,6 +99,33 @@ Para tirar a renovação do “em aberto” sem fingir que o contrato está pron
 
 Antes de publicar como cláusula final, definir prazo e cancelamento, base de cálculo, índice/forma de reajuste e forma de aceite com contador/advogado. A Lei 10.192/2001 veda reajuste por índice em intervalo inferior a um ano; o CDC inclui como potencialmente abusiva a variação unilateral do preço. Portanto, não anunciar reajuste automático, retroativo ou sem mecanismo contratual válido. Se o cliente não aceitar uma nova proposta ao fim do prazo, a renovação e a continuidade do serviço devem seguir o contrato definido.
 
+## Rascunho atualizado de preços e planos — para conversa familiar, não oferta final
+
+A correção de escopo foi separar **níveis gerais cumulativos** de **pacotes por rotina**. Um cliente escolhe um ponto de entrada; as opções por área são alternativas, não uma mensalidade geral somada a um adicional automático. O preço segue volume de conteúdo, suporte previsto e complexidade real. Manter plano simples abaixo de R$100/mês é uma meta de acessibilidade, não garantia de margem antes dos pilotos.
+
+| Nível geral (serve a qualquer atividade) | Mensalidade em teste | Cotas cumulativas | O que aumenta ao subir |
+|---|---:|---:|---|
+| Presença | R$ 29,90 | 10 fichas | Página, contato, horário, mapa, redes, QR digital |
+| Catálogo | R$ 49,90 | 35 fichas no total (+25) | Categorias, fotos, preços e link WhatsApp com item |
+| Expansão | R$ 79,90 | 80 fichas no total (+45) | Até duas áreas no mesmo site e mais organização por seção |
+
+**Pacotes por rotina, também em teste:** restaurante: Menu leve (20 itens, R$39,90) / Menu completo (60 itens, R$69,90); varejo: Vitrine inicial (20 produtos, R$39,90) / ampliada (70, R$69,90); beleza/serviços: Perfil (10 serviços, R$29,90) / Portfólio (40, R$49,90); negócio misto: Duas frentes (40 fichas, R$59,90) / ampliadas (80, R$79,90). Todos mantêm contato e pedidos manuais por WhatsApp; não representam checkout, estoque, agenda, painel ou KDS já disponíveis. A combinação final deve evitar que o mesmo recurso seja cobrado duas vezes.
+
+**Mão de obra separada:** autoconfiguração: R$0; assistência de configuração: R$39,90 uma vez, opção que pode ser isenta nos primeiros pilotos. **Placa física NFC + QR:** hipótese de R$49,90 uma vez, mais entrega, sujeito a cotar tag, acabamento, impressão, embalagem e custo de troca. O QR/link digital deve funcionar sem obrigar compra física. A usuária observou oferta informal de tags de avaliação por R$50–60; isso é uma pista comercial, não levantamento de concorrentes. Um produto avulso de avaliação pode levar ao perfil do Google diretamente, sem filtrar clientes por nota, esconder críticas ou dar incentivo por review; apresentar a vitrine como complemento opcional, não como promessa de avaliação positiva.
+
+A simulação de 12 meses na apresentação agora tem alternância **sem / com** a implantação assistida. Hipóteses: hospedagem renovada R$64,99/mês por conta, rateio ilustrativo entre 20 clientes, reserva de ferramentas/administração de R$10 por cliente/mês, suporte estimado de 5/10/20 minutos conforme nível, trabalho a R$30/h e taxa hipotética de recebimento de 4%. A placa não entra na conta mensal porque é opcional e ainda precisa de cotação. O saldo é contribuição antes de impostos, desenvolvimento, marketing, churn, inadimplência e suporte extraordinário — não lucro líquido. Recalcular com horas e cobranças reais antes de publicar preço definitivo.
+
+## Funções com valor cotidiano — ordem de desenvolvimento sugerida
+
+1. Botão WhatsApp por item com nome, quantidade e observações pré-preenchidos; o estabelecimento confirma preço/disponibilidade e pagamento manualmente.
+2. Horário normal e exceções (feriado, férias, pausa), aviso “esgotado hoje” e localização.
+3. QR/NFC para abrir o perfil correto de avaliação sem qualquer filtro de nota ou incentivo.
+4. Caminho simples para pedir troca de preço/foto/item, inicialmente por formulário ou WhatsApp; medir quantas alterações ocorrem.
+5. Para serviços: pedido de horário e preferência, sem marcar automaticamente até existir disponibilidade sincronizada e prevenção de conflitos.
+6. Mais tarde: painel de pedidos, pagamento e KDS, somente após pilotos provarem a necessidade e haver orçamento para segurança, suporte e integrações.
+
+Prioridade para conversas e demonstrações: **página legível → contato direto por item → atualização fácil → medir cliques → automação só após evidência**. Métricas devem evitar recolher dados pessoais desnecessários.
+
 ## Fontes consultadas
 
 1. [Oportunidados — Empresas em Marília (SP), carga da Receita de 14/12/2026](https://oportunidados.com.br/empresas/sao-paulo/marilia) — total ativo, MEIs, CNAEs e explicação sobre matriz/filial e situação cadastral.

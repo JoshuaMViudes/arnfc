@@ -42,3 +42,83 @@
 @media(max-width:980px){.market-section{padding:58px 0}.market-columns,.payment-grid{grid-template-columns:1fr 1fr}.renewal-note{grid-template-columns:1fr 1.2fr}.market-insight{grid-template-columns:180px 1fr}}
 @media(max-width:650px){.loop-reel-note{justify-content:flex-start;flex-wrap:wrap;font-size:7px}.loop-reel-note>span:nth-child(2){display:none}.market-section,.payment-section{padding:54px 0}.market-stats{grid-template-columns:1fr;gap:7px}.market-stats article{padding:13px 15px}.market-stats strong{font-size:25px}.market-columns,.payment-grid{grid-template-columns:1fr;gap:9px}.market-columns>article,.payment-grid article{padding:16px}.market-test h3{font-size:27px}.market-insight{grid-template-columns:1fr;gap:6px;padding:14px}.renewal-note{grid-template-columns:1fr;gap:8px;padding:16px}.renewal-note small{grid-column:auto}}
 @media(min-width:651px) and (max-width:980px){.topbar nav{gap:14px;font-size:11px}.topbar .brand-logo{width:144px}.nav-cta{padding:8px 11px;font-size:10px}}
+
+/* Revisão de planos: três níveis cumulativos e opções por rotina. */
+.topbar .brand-logo{display:block;width:176px;height:auto;max-height:54px;object-fit:contain;flex:0 0 auto;background:transparent;padding:0}
+.general-tiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.general-tiers .plan-fit{min-height:0}
+.general-tiers .plan-card{padding:23px}
+.general-tiers .plan-card li{font-size:11px}
+.tier-increment{margin:10px 0 0;padding:11px 12px;background:#F1ECE2;color:#55574f;font-size:10px;line-height:1.55}
+.tier-increment b{color:var(--navy)}
+.plan-addon-note,.area-package-disclaimer,.cost-model-note,.feature-priority,.logo-use-note{padding:16px 18px;background:#E7DFD2;color:#55574f;font-size:11px;line-height:1.7}
+.plan-addon-note{margin-top:14px;border-left:3px solid var(--copper)}
+.plan-addon-note b{color:var(--navy)}
+.sector-packages{margin-top:42px;padding:25px;background:#EEE9DF}
+.sector-package-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
+.sector-package-heading .eyebrow{margin-bottom:9px}
+.sector-package-heading h3{font:500 26px/1.2 var(--serif);margin:0 0 8px}
+.sector-package-heading h3 em{color:#9c8356}
+.sector-package-heading p:not(.eyebrow){font-size:11px;color:#66675f;line-height:1.65;margin:0}
+.sector-package-tabs{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.sector-package-tabs button,.profit-mode button{border:1px solid #cbc5b8;background:transparent;color:#55574f;padding:9px 12px;font-size:10px;cursor:pointer}
+.sector-package-tabs button.active,.profit-mode button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:white}
+.area-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:19px}
+.area-package-card{padding:20px;background:var(--white);border:1px solid #dfd9ce}
+.area-package-featured{border-color:#9f8761}
+.area-package-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:#8b7550;font:700 8px var(--display);letter-spacing:.12em}
+.area-package-top strong{color:var(--navy);font:600 18px var(--display);letter-spacing:0;white-space:nowrap}
+.area-package-top small{font-size:9px;font-weight:400;color:#77746b}
+.area-package-card h4{font:500 22px var(--serif);margin:9px 0 5px}
+.area-cap{display:inline-block;color:var(--copper);font-size:10px;margin-bottom:6px}
+.area-package-card p,.area-package-more{display:block;font-size:10px;line-height:1.65;color:#5f6159;margin:0}
+.area-package-more{padding-top:9px;margin-top:9px;border-top:1px solid var(--line);color:#77746b}
+.area-package-disclaimer{margin:13px 0 0;padding:13px 15px;background:#F7F3EB}
+.compare-wrap{margin-top:34px}
+.compare-wrap h3{font:500 22px var(--serif)}
+.compare-wrap table{font-size:10px}
+.compare-wrap td:not(:first-child),.compare-wrap th:not(:first-child){text-align:center}
+.order-future{margin-top:30px}
+.cost-planning{padding-top:72px;padding-bottom:72px}
+.cost-model-note{margin:16px 0 22px}
+.profit-panel{margin:22px 0 0;padding:22px;background:#efede6;border:1px solid #D9CFBF}
+.profit-mode{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.profit-mode button{font-size:10px;padding:9px 12px}
+.revised-profit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.profit-card-head h4{font:600 13px var(--display);margin:5px 0 0}
+.profit-lines p{font-size:9px}
+.profit-result strong{font-size:22px}
+.starter-product{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;margin-top:18px;padding:21px 23px;background:#E7DFD2;border-left:3px solid var(--copper)}
+.starter-product .eyebrow{margin-bottom:7px}
+.starter-product h3{font:500 22px var(--serif);margin:0 0 7px}
+.starter-product>div>p:last-child{font-size:10px;line-height:1.65;color:#5b5d55;margin:0}
+.starter-price{display:flex;flex-direction:column;align-items:flex-start}
+.starter-price span,.starter-price small{font-size:9px;color:#6b6c63;line-height:1.6}
+.starter-price strong{font:600 22px var(--display);color:var(--navy);margin:2px 0}
+.useful-features{padding-top:66px;padding-bottom:68px}
+.useful-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.useful-feature-grid article{background:var(--white);border:1px solid var(--line);padding:18px}
+.useful-feature-grid article>span{font:700 8px var(--display);letter-spacing:.13em;color:var(--copper)}
+.useful-feature-grid h3{font:500 18px/1.25 var(--serif);margin:8px 0}
+.useful-feature-grid p{font-size:10px;line-height:1.65;color:#62645c;margin:0}
+.feature-priority{margin-top:12px}
+.logo-library{padding-top:55px;padding-bottom:60px}
+.logo-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.logo-options-grid article{padding:14px;background:var(--white);border:1px solid var(--line)}
+.logo-preview{min-height:160px;display:grid;place-items:center;padding:12px;background:#F6F0E6;border:1px dashed #d8cbb7}
+.logo-preview img{width:100%;max-height:145px;object-fit:contain}
+.logo-options-grid h3{font:500 16px var(--serif);margin:13px 0 5px}
+.logo-options-grid p{min-height:44px;margin:0 0 10px;font-size:10px;line-height:1.6;color:#66675f}
+.logo-options-grid a{font-size:10px;color:var(--copper);text-decoration:underline}
+.logo-use-note{margin-top:12px;background:#F1ECE2}
+/* The reel has three identical sets, so one full set is always entering the viewport. */
+.loop-track{animation:reel-slide 48s linear infinite}
+@keyframes reel-slide{to{transform:translateX(-33.333333%)}}
+.loop-reel:hover .loop-track,.loop-reel:focus-within .loop-track{animation-play-state:running}
+.loop-reel.loop-paused .loop-track{animation-play-state:paused}
+@media(max-width:980px){.topbar .brand-logo{width:144px}.general-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.general-tiers .plan-card:last-child{grid-column:1/-1}.sector-package-heading{grid-template-columns:1fr}.sector-package-tabs{justify-content:flex-start}.revised-profit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.useful-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.logo-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.topbar .brand-logo{width:144px;max-height:45px}.general-tiers{grid-template-columns:1fr}.general-tiers .plan-card:last-child{grid-column:auto}.general-tiers .plan-card{padding:18px}.sector-packages{padding:17px 13px;margin-top:30px}.sector-package-heading h3{font-size:23px}.sector-package-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.sector-package-tabs button{padding:9px 6px}.area-package-grid{grid-template-columns:1fr;gap:8px}.area-package-card{padding:15px}.compare-wrap table{min-width:580px}.profit-panel{padding:16px 12px}.profit-mode{display:grid;grid-template-columns:1fr}.profit-mode button{text-align:left}.revised-profit-grid{grid-template-columns:1fr}.starter-product{grid-template-columns:1fr;gap:13px;padding:17px}.starter-price strong{font-size:20px}.useful-feature-grid{grid-template-columns:1fr}.useful-features,.logo-library{padding-top:50px;padding-bottom:52px}.logo-options-grid{grid-template-columns:1fr}.logo-preview{min-height:140px}.logo-preview img{max-height:120px}.logo-options-grid p{min-height:0}.plan-addon-note,.cost-model-note,.area-package-disclaimer,.feature-priority,.logo-use-note{padding:13px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.loop-track{animation-duration:120s}.ticker div{animation-duration:120s}}
+.topbar{background:#FFF8E6}
+.logo-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){.logo-options-grid{grid-template-columns:1fr}}

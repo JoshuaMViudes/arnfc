@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="t d">
+<title id="t">Áurea — travessia urbana</title><desc id="d">Assinatura horizontal inspirada em ponte vista de cima, com traçado de rua atravessando a palavra.</desc>
+<rect width="900" height="220" fill="#F6F0E6"/>
+<path d="M40 55h820v100H40z" fill="#E7DFD2" stroke="#263746" stroke-width="2"/>
+<path d="M45 69h810M45 141h810" stroke="#C9B99F" stroke-width="2"/>
+<path d="M78 56v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13m45-13v13" stroke="#C9B99F" stroke-width="1.5"/>
+<path d="M100 70v70m90-70v70m90-70v70m90-70v70m90-70v70m90-70v70m90-70v70m90-70v70m90-70v70" stroke="#C9B99F" stroke-width="1.5"/>
+<path d="M275 76h350v66H275z" fill="#F6F0E6" stroke="#263746" stroke-width="1.6"/>
+<text x="450" y="126" text-anchor="middle" fill="#263746" font-family="Georgia,serif" font-size="55" letter-spacing="7">ÁUREA</text>
+<path d="M380 178h140" stroke="#B46C4B" stroke-width="2"/><circle cx="367" cy="178" r="3" fill="#B46C4B"/><circle cx="533" cy="178" r="3" fill="#B46C4B"/>
+</svg>
