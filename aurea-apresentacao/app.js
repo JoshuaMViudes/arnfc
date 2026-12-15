@@ -51,6 +51,12 @@ toggle?.addEventListener('click',()=>{const paused=reel.classList.toggle('loop-p
 const profitButtons=$$('.profit-controls [data-client-count]'),setupButtons=$$('.profit-mode [data-setup-mode]');
 const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}),hostingAnnual=64.99*12,toolsMonthly=10,feeRate=.04,assistedSetupPrice=39.90,assistedSetupMinutes=20,workRate=30;
 let selectedClients=1,chargeSetup=false;
+function updateSetupEquivalent(){
+  const output=$('#setup-equivalent');if(!output)return;
+  const oneTime=chargeSetup?assistedSetupPrice*selectedClients:0;
+  const monthly=oneTime/12,perClient=monthly/selectedClients;
+  output.textContent=`${selectedClients} ${selectedClients===1?'cliente selecionado':'clientes selecionados'}: implantação cobrada uma vez ${brl.format(oneTime)} — equivalente a ${brl.format(monthly)}/mês no primeiro ano (${brl.format(perClient)} por cliente/mês). ${chargeSetup?'A partir do segundo ano, sem nova implantação, esse equivalente deixa de ser cobrado.':'Sem cobrança de implantação neste cenário.'}`;
+}
 function updateProfit(){
   $$('.profit-card[data-profit-plan]').forEach(card=>{
     const price=Number(card.dataset.price),support=Number(card.dataset.support),count=selectedClients;
@@ -70,7 +76,31 @@ function updateProfit(){
     card.querySelector('[data-breakeven]').textContent=String(breakEven);
     card.classList.toggle('is-negative',contribution<0);
   });
+  updateSetupEquivalent();
 }
 profitButtons.forEach(button=>button.addEventListener('click',()=>{profitButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));selectedClients=Number(button.dataset.clientCount);updateProfit()}));
 setupButtons.forEach(button=>button.addEventListener('click',()=>{setupButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));chargeSetup=button.dataset.setupMode==='on';updateProfit()}));
 updateProfit();
+
+// Appearance preference is local to this browser; default to the refined light palette.
+const themeToggle=$('.theme-toggle');
+function setTheme(theme){
+  const dark=theme==='dark';document.body.dataset.theme=dark?'dark':'light';
+  if(themeToggle){themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Ativar modo claro':'Ativar modo escuro');themeToggle.innerHTML=`<span aria-hidden="true">${dark?'☼':'◐'}</span><b>Modo ${dark?'claro':'escuro'}</b>`}
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#171B1C':'#F6F2EA');
+}
+let savedTheme='light';try{savedTheme=localStorage.getItem('aurea-theme')||'light'}catch{}
+setTheme(savedTheme);themeToggle?.addEventListener('click',()=>{const next=document.body.dataset.theme==='dark'?'light':'dark';setTheme(next);try{localStorage.setItem('aurea-theme',next)}catch{}});
+
+// Choose one of the two logo studies and reflect that choice across the brand marks.
+const logoChoices={classic:{src:'assets/aurea-logo-classico.svg',alt:'Áurea — ponte clássica de três arcos'},modern:{src:'assets/aurea-logo-moderno.svg',alt:'Áurea — monograma contemporâneo em forma de ponte'}};
+function selectLogo(key,save=true){
+  const choice=logoChoices[key]||logoChoices.classic;
+  document.querySelectorAll('.brand-logo').forEach(img=>{img.src=choice.src;img.alt=choice.alt});
+  document.querySelectorAll('.logo-option').forEach(card=>card.classList.toggle('is-selected',card.dataset.logoOption===key));
+  document.querySelectorAll('[data-select-logo]').forEach(button=>{const selected=button.dataset.selectLogo===key;button.setAttribute('aria-pressed',String(selected));button.textContent=selected?'Selecionada · Usar esta':'Selecionar esta'});
+  if(save){try{localStorage.setItem('aurea-logo-choice',key)}catch{}}
+}
+let savedLogo='classic';try{savedLogo=localStorage.getItem('aurea-logo-choice')||'classic'}catch{}
+selectLogo(savedLogo,false);
+document.querySelectorAll('[data-select-logo]').forEach(button=>button.addEventListener('click',()=>selectLogo(button.dataset.selectLogo)));

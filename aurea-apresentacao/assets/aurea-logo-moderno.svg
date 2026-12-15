@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" role="img" aria-labelledby="title desc">
+<title id="title">Áurea — monograma contemporâneo</title>
+<desc id="desc">Um A geométrico forma a ponte, acompanhado pela assinatura Áurea em tipografia sem serifa. Carvão e latão fosco.</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M55 112 112 30h68l57 82M79 78h134M101 112c9-24 22-36 40-36s31 12 40 36" stroke="#30383A" stroke-width="9"/>
+ <path d="M91 95h112" stroke="#A88752" stroke-width="4"/>
+</g>
+<text x="270" y="106" fill="#30383A" font-family="Arial, Helvetica, sans-serif" font-size="69" font-weight="600" letter-spacing="4">ÁUREA</text>
+<text x="274" y="139" fill="#8A7656" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="5">PRESENÇA DIGITAL</text>
+</svg>

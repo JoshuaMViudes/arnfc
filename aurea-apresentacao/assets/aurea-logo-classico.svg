@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" role="img" aria-labelledby="title desc">
+<title id="title">Áurea — ponte clássica</title>
+<desc id="desc">Ponte antiga de três arcos, em azul-carvão e latão, sobre o nome Áurea. Fundo transparente.</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 76 87 38h366l63 38" stroke="#30383A" stroke-width="8"/>
+  <path d="M44 78h452" stroke="#9A7848" stroke-width="5"/>
+  <path d="M75 78c10-34 30-51 60-51s50 17 60 51M190 78c10-34 30-51 60-51s50 17 60 51M305 78c10-34 30-51 60-51s50 17 60 51" stroke="#30383A" stroke-width="8"/>
+  <path d="M87 44v34m366-34v34" stroke="#30383A" stroke-width="8"/>
+  <path d="M91 88h358" stroke="#C9B99F" stroke-width="2"/>
+</g>
+<text x="270" y="153" text-anchor="middle" fill="#30383A" font-family="Georgia, 'Times New Roman', serif" font-size="67" letter-spacing="5">ÁUREA</text>
+<path d="M196 165h148" stroke="#9A7848" stroke-width="2"/>
+</svg>
