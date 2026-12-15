@@ -49,3 +49,11 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
   menuButton?.setAttribute('aria-expanded', 'false');
   if (menuButton) menuButton.textContent = '☰';
 }));
+
+const loopReel = document.querySelector('.loop-reel');
+const loopToggle = document.querySelector('.loop-toggle');
+loopToggle?.addEventListener('click', () => {
+  const paused = loopReel.classList.toggle('loop-paused');
+  loopToggle.setAttribute('aria-pressed', String(paused));
+  loopToggle.innerHTML = paused ? 'Retomar movimento <span>▶</span>' : 'Pausar movimento <span>Ⅱ</span>';
+});
