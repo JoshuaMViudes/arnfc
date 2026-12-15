@@ -374,3 +374,16 @@ body[data-theme="dark"] .plan-status-note b{color:var(--ink)}
 }
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .area-compare-table caption.sr-only{position:absolute}
+
+/* Cumulative plan cards form the staircase: every tier repeats what came before and adds its own scope. */
+.area-package-grid{align-items:start}
+.area-package-card{min-height:0}
+.area-package-card.area-package-featured{transform:none}
+.area-package-top>span{display:block;line-height:1.5}
+.area-package-tier{display:inline-block;color:var(--copper);font-size:10px;letter-spacing:.08em}
+.area-package-features{padding-top:12px}
+.area-package-features li.area-package-inherited{color:#555e60}
+.area-package-features li.area-package-added{font-weight:600}
+.area-package-features li.area-package-divider{margin-top:7px;padding:9px 0 5px;border-top:1px solid var(--line);font:700 10px var(--display);letter-spacing:.08em;color:var(--copper)}
+.area-package-features li.area-package-divider::before{content:none}
+@media(max-width:650px){.area-package-features li.area-package-divider{font-size:11px}}

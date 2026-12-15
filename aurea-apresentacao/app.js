@@ -57,9 +57,24 @@ function updateProfitPlanLabels(key='food'){
     if(tier)tier.textContent=`NÍVEL ${index+1}`;if(name)name.textContent=item.name;if(price)price.textContent=`${item.price}/mês`;
   });
 }
+function cumulativePackageFeatures(plans,index){
+  const features=[],seen=new Set();
+  for(let tier=0;tier<=index;tier++){
+    for(const feature of plans[tier].features){
+      if(/^Tudo (?:do|da|de) /i.test(feature)||/^Até \d+ (?:itens|produtos|serviços|fichas|pratos)/i.test(feature))continue;
+      if(seen.has(feature))continue;
+      seen.add(feature);features.push({text:feature,tier});
+    }
+  }
+  return features;
+}
 function renderAreaPackages(key='food'){
   const plans=areaPackages[key].plans,grid=$('#area-package-grid');
-  if(grid)grid.innerHTML=plans.map((item,index)=>`<article class="area-package-card${index===1?' area-package-featured':''}"><div class="area-package-top"><span>${item.tag}</span><strong>${item.price}<small>/ mês</small></strong></div><h4>${item.name}</h4><b class="area-cap">${item.cap}</b><p class="area-package-fit">${item.fit}</p><ul class="area-package-features">${item.features.map(feature=>`<li>${feature}</li>`).join('')}</ul></article>`).join('');
+  if(grid)grid.innerHTML=plans.map((item,index)=>{
+    const features=cumulativePackageFeatures(plans,index),previousCount=index?cumulativePackageFeatures(plans,index-1).length:0;
+    const list=features.map((feature,featureIndex)=>`${index>0&&featureIndex===previousCount?`<li class="area-package-divider">TUDO DO NÍVEL ANTERIOR +</li>`:''}<li class="${feature.tier<index?'area-package-inherited':'area-package-added'}">${feature.text}</li>`).join('');
+    return `<article class="area-package-card area-package-card-${index+1}${index===1?' area-package-featured':''}"><div class="area-package-top"><span><b class="area-package-tier">NÍVEL 0${index+1}</b> · ${item.tag}</span><strong>${item.price}<small>/ mês</small></strong></div><h4>${item.name}</h4><b class="area-cap">${item.cap}</b><p class="area-package-fit">${item.fit}</p><ul class="area-package-features">${list}</ul></article>`;
+  }).join('');
   const plan=$('#sector-plan'),copy=$('#sector-copy');if(plan)plan.textContent=`${plans[0].name} · ${plans[0].price}/mês`;if(copy)copy.textContent=sectorContent[key].copy;
   renderAreaComparison(key);updateProfitPlanLabels(key);
 }
