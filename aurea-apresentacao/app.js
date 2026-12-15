@@ -1,3 +1,5 @@
+const salesWhatsApp='5514988173958';
+const sectorNames={food:'Alimentação',retail:'Varejo',services:'Beleza e serviços',mixed:'Negócio misto'};
 const sectorContent={
   food:{copy:'Escolha o volume de cardápio e organização que combina com a operação. Todo pedido continua confirmado manualmente pelo estabelecimento.'},
   retail:{copy:'Compare o tamanho da vitrine e os recursos de apresentação. Variações e disponibilidade são informativas e atualizadas manualmente.'},
@@ -44,7 +46,7 @@ function renderAreaComparison(key='food'){
   const table=$('#area-comparison');if(!table)return;
   const plans=areaPackages[key].plans;
   table.className='area-compare-table';
-  const sectorLabel=key==='food'?'alimentação':key==='retail'?'varejo':key==='services'?'beleza e serviços':'negócios mistos';
+  const sectorLabel=sectorNames[key]||'negócios locais';
   table.innerHTML=`<caption class="sr-only">Comparação dos planos propostos para ${sectorLabel}</caption><thead><tr><th scope="col">Benefício / escopo</th>${plans.map(item=>`<th scope="col">${item.name}<small>${item.price}/mês</small></th>`).join('')}</tr></thead><tbody>${areaPackages[key].comparison.map(row=>`<tr><th scope="row">${row[0]}</th>${row.slice(1).map(value=>`<td>${value}</td>`).join('')}</tr>`).join('')}</tbody>`;
   const status=$('#area-comparison-status');if(status)status.textContent=`Comparação atualizada para ${sectorLabel}.`;
 }
@@ -73,7 +75,9 @@ function renderAreaPackages(key='food'){
   if(grid)grid.innerHTML=plans.map((item,index)=>{
     const features=cumulativePackageFeatures(plans,index),previousCount=index?cumulativePackageFeatures(plans,index-1).length:0;
     const list=features.map((feature,featureIndex)=>`${index>0&&featureIndex===previousCount?`<li class="area-package-divider">TUDO DO NÍVEL ANTERIOR +</li>`:''}<li class="${feature.tier<index?'area-package-inherited':'area-package-added'}">${feature.text}</li>`).join('');
-    return `<article class="area-package-card area-package-card-${index+1}${index===1?' area-package-featured':''}"><div class="area-package-top"><span><b class="area-package-tier">NÍVEL 0${index+1}</b> · ${item.tag}</span><strong>${item.price}<small>/ mês</small></strong></div><h4>${item.name}</h4><b class="area-cap">${item.cap}</b><p class="area-package-fit">${item.fit}</p><ul class="area-package-features">${list}</ul></article>`;
+    const message=`Olá! Vi a proposta da Áurea e gostaria de conversar sobre um possível piloto.\nSegmento: ${sectorNames[key]}\nPacote de interesse: ${item.name}\nMensalidade indicativa: ${item.price}\nSei que o escopo e os valores ainda serão confirmados antes de qualquer contratação.`;
+    const whatsappUrl=`https://wa.me/${salesWhatsApp}?text=${encodeURIComponent(message)}`;
+    return `<article class="area-package-card area-package-card-${index+1}${index===1?' area-package-featured':''}"><div class="area-package-top"><span><b class="area-package-tier">NÍVEL 0${index+1}</b> · ${item.tag}</span><strong>${item.price}<small>/ mês</small></strong></div><h4>${item.name}</h4><b class="area-cap">${item.cap}</b><p class="area-package-fit">${item.fit}</p><ul class="area-package-features">${list}</ul><a class="area-package-cta" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp sobre ${item.name}">Conversar sobre este pacote <span aria-hidden="true">↗</span></a></article>`;
   }).join('');
   const plan=$('#sector-plan'),copy=$('#sector-copy');if(plan)plan.textContent=`${plans[0].name} · ${plans[0].price}/mês`;if(copy)copy.textContent=sectorContent[key].copy;
   renderAreaComparison(key);updateProfitPlanLabels(key);
