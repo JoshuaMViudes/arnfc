@@ -250,3 +250,93 @@ body[data-theme="dark"] .profit-breakdown p b{color:var(--ink)}
   .table-scroll{max-width:100%;overscroll-behavior-x:contain}
 }
 @media(prefers-reduced-motion:reduce){.loop-track,.ticker div{animation:none!important}html{scroll-behavior:auto}}
+
+/* Readability pass: darker text, stronger warm accents, and a more generous type scale. */
+:root{--ink:#202728;--muted:#4D585A;--copper:#87432E;--gold:#735B35}
+.hero h1 em,h2 em,.tap-copy h3 em,.closing h2 em{color:var(--gold)}
+.eyebrow,.plan-top small,.profit-card-head small,.area-package-top,.steps-grid article>span,.tech-grid small,.payment-index,.demo-label b{color:var(--gold)}
+.hero-meta,.hero-bottom,.footer{color:var(--muted)}
+.sector-switch>div:first-child p:last-child{font-size:14px;color:var(--ink)}
+.sector-buttons button{font-size:13px;color:var(--ink)}
+.sector-result p{font-size:14px;color:var(--ink)}
+.sector-package-lead p:last-child{font-size:13px;color:var(--ink)}
+.area-package-top{font-size:10px;letter-spacing:.1em}
+.area-package-top small{font-size:11px;color:var(--muted)}
+.area-cap{font-size:13px}
+.area-package-fit{font-size:13px;line-height:1.55;color:var(--muted)}
+.area-package-features li{font-size:13px;line-height:1.55}
+.area-package-more{font-size:12px;line-height:1.55;color:var(--muted)}
+.area-package-disclaimer,.plan-addon-note,.cost-model-note,.feature-priority,.logo-use-note{font-size:13px;color:var(--ink)}
+.plan-fit{font-size:14px;line-height:1.55;color:var(--muted)}
+.plan-card li{font-size:13px;line-height:1.55}
+.tier-increment{font-size:12px;color:var(--ink)}
+.purpose-grid p,.useful-feature-grid p{font-size:13px;line-height:1.65;color:var(--muted)}
+.purpose-business{font-size:13px;color:var(--ink)}
+.template-roadmap{font-size:13px;color:var(--muted)}
+.hero-meta{font-size:12px}
+.flow small,.note{font-size:13px;color:var(--muted)}
+.market-stats span,.market-list p,.market-insight span,.payment-grid li,.renewal-note>p{font-size:13px;color:var(--muted)}
+.market-caveat,.market-columns small,.market-source,.renewal-note small{font-size:12px;color:var(--muted)}
+.cost-intro small,.cost-lines p,.payment-grid article>p,.tech-grid p,.source-list span,.hostinger-note{font-size:12px;color:var(--muted)}
+.cost-warning{font-size:13px;color:#493B22}
+.hostinger-head p:not(.eyebrow){font-size:13px}
+.hostinger-data small,.hostinger-tag,.steps-grid article>span,.tech-grid small{font-size:10px}
+.hostinger-data span,.steps-grid p{font-size:12px}
+.tech-grid a,.source-link{font-size:12px}
+.starter-product>div>p:last-child{font-size:13px;color:var(--muted)}
+.starter-price span,.starter-price small{font-size:12px;color:var(--muted)}
+.source-list b,.footer{font-size:12px}
+.closing small{font-size:11px;color:var(--muted)}
+.profit-scenario{font-size:13px}
+.profit-subhead{font-size:10px;letter-spacing:.12em}
+.profit-lines p,.profit-lines b{font-size:12px;line-height:1.5}
+.profit-first-charge span{font-size:12px}
+.profit-first-charge small{font-size:10px}
+.profit-card-head small{font-size:10px}
+.profit-card-head h4{font-size:17px}
+.profit-result span,.profit-annual-result span{font-size:12px}
+.break-even,.profit-footnote{font-size:12px;line-height:1.6;color:var(--muted)}
+.profit-breakdown summary{font-size:12px}
+.profit-breakdown p,.profit-breakdown p b{font-size:11px;line-height:1.5}
+.profit-controls button,.profit-mode button{font-size:12px;color:var(--ink)}
+.sample-nav{font-size:9px}
+.sample-nav span{font-size:8px}
+.sample-hero small{font-size:9px}
+.sample-hero p{font-size:10px}
+.sample-hero a{font-size:9px}
+.sample-menu>div:first-child{font-size:9px}
+.sample-menu article small{font-size:9px}
+.sample-menu article strong{font-size:10px}
+.demo-disclaimer{font-size:9px}
+.demo-label b,.demo-label span{font-size:11px}
+@media(max-width:650px){
+  .purpose-grid p,.useful-feature-grid p,.purpose-business,.template-roadmap,.feature-priority{font-size:14px}
+  .sector-switch>div:first-child p:last-child{font-size:15px}
+  .sector-buttons button{font-size:13px}
+  .sector-result p,.sector-package-lead p:last-child{font-size:14px}
+  .area-package-fit,.area-package-features li,.area-package-more{font-size:14px}
+  .area-package-disclaimer,.plan-addon-note,.cost-model-note,.feature-priority,.logo-use-note{font-size:13px}
+  .plan-fit,.plan-card li{font-size:14px}
+  .profit-lines p,.profit-lines b{font-size:13px}
+  .profit-breakdown p,.profit-breakdown p b{font-size:12px}
+  .profit-footnote,.break-even{font-size:13px}
+  .market-stats span,.market-list p,.market-insight span,.payment-grid li,.renewal-note>p,.cost-intro small,.cost-lines p,.payment-grid article>p,.tech-grid p,.source-list span{font-size:13px}
+  .sample-nav span{font-size:8px!important;max-width:63%;overflow:hidden;text-overflow:ellipsis}
+  .sample-hero p{font-size:10px}
+  .demo-disclaimer{font-size:8px}
+}
+body{font-size:17px}
+.profit-lines p,.profit-result span,.profit-annual-result span{color:var(--muted)}
+body[data-theme="dark"] .topbar nav{color:var(--muted)}
+body[data-theme="dark"] .sector-switch>div:first-child p:last-child,body[data-theme="dark"] .sector-buttons button:not(.active),body[data-theme="dark"] .plan-card li,body[data-theme="dark"] .plan-fit,body[data-theme="dark"] .first-year,body[data-theme="dark"] .bestfor,body[data-theme="dark"] .profit-lines p,body[data-theme="dark"] .profit-result span,body[data-theme="dark"] .profit-annual-result span,body[data-theme="dark"] .break-even,body[data-theme="dark"] .profit-footnote,body[data-theme="dark"] .tier-increment,body[data-theme="dark"] .cost-lines p,body[data-theme="dark"] .market-caveat,body[data-theme="dark"] .market-list p,body[data-theme="dark"] .market-insight span,body[data-theme="dark"] .payment-grid li,body[data-theme="dark"] .payment-grid article>p,body[data-theme="dark"] .renewal-note>p,body[data-theme="dark"] .purpose-grid p,body[data-theme="dark"] .purpose-business span,body[data-theme="dark"] .useful-feature-grid p,body[data-theme="dark"] .template-roadmap,body[data-theme="dark"] .tech-grid p,body[data-theme="dark"] .source-list span,body[data-theme="dark"] .starter-price span,body[data-theme="dark"] .starter-price small{color:var(--muted)}
+body[data-theme="dark"] .first-year,body[data-theme="dark"] .bestfor,body[data-theme="dark"] .tier-increment{background:var(--white)}
+body[data-theme="dark"] .plan-disclaimer,body[data-theme="dark"] .area-package-disclaimer,body[data-theme="dark"] .plan-addon-note,body[data-theme="dark"] .cost-model-note,body[data-theme="dark"] .feature-priority,body[data-theme="dark"] .logo-use-note{background:var(--white);color:var(--ink)}
+body[data-theme="dark"] .logo-option.is-selected .logo-select{color:var(--ink)}
+@media(max-width:650px){body{font-size:16px}}
+.eyebrow{font-size:12px;letter-spacing:.14em;line-height:1.45}
+.compare-wrap table,.economics-table{font-size:12px}
+.profit-definition,.discount-explainer>p:first-of-type,.retention-note,.order-steps span,.profit-heading>p{font-size:13px}
+.loop-reel-note{font-size:11px}
+.theme-toggle{font-size:12px}
+.theme-toggle b{font-size:11px}
+@media(max-width:650px){.eyebrow{font-size:11px}.theme-toggle b{font-size:10px}.profit-definition,.discount-explainer>p:first-of-type,.retention-note,.order-steps span,.profit-heading>p{font-size:13px}.loop-reel-note{font-size:10px}}
