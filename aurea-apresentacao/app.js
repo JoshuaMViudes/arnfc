@@ -17,9 +17,9 @@ const areaPackages={
   },
   retail:{
     plans:[
-      {name:'Vitrine Essencial',price:'R$ 39,90',tag:'COMEÇAR COM CLAREZA',cap:'Até 20 produtos · 1 vitrine',fit:'Para mostrar uma seleção enxuta e facilitar o primeiro contato.',features:['Página responsiva com endereço Áurea e identidade visual combinada','Perfil da loja com horário, localização, contato e redes informadas','Até 20 produtos com nome, descrição, preço e fotos enviadas','Produtos organizados em categorias essenciais','Atalho “Avaliar” em destaque, ligado diretamente ao perfil público','Botão de WhatsApp para dúvidas e consulta de disponibilidade','Uma placa física NFC + QR obrigatória por parceria; cobrança única separada','Estoque, tamanhos, cores e disponibilidade são informativos e manuais']},
+      {name:'Vitrine Essencial',price:'R$ 39,90',tag:'COMEÇAR COM CLAREZA',cap:'Até 20 produtos · 1 vitrine',fit:'Para mostrar uma seleção enxuta e facilitar o primeiro contato.',features:['Vitrine mobile-first com layout editorial profissional, identidade visual combinada e apresentação de alto padrão','Perfil da loja com horário, localização, contato e redes informadas','Até 20 produtos com nome, descrição, preço e fotos enviadas','Produtos organizados em categorias essenciais','Atalho “Avaliar” em destaque, ligado diretamente ao perfil público','Botão de WhatsApp para dúvidas e consulta de disponibilidade','Uma placa física NFC + QR obrigatória por parceria; cobrança única separada','Estoque, tamanhos, cores e disponibilidade são informativos e manuais']},
       {name:'Vitrine Ampliada',price:'R$ 69,90',tag:'MAIS CATÁLOGO',cap:'Até 70 produtos · 1 vitrine',fit:'Para lojas com mais variedade, coleções e destaques.',features:['Tudo da Vitrine Essencial','Até 70 produtos — mais 50 que o nível de entrada','Mais categorias para organizar linhas e coleções','Variações simples de tamanho/cor apresentadas na ficha','Seção de coleção e produtos em destaque','Mensagem de WhatsApp pode citar o produto escolhido','Mais espaço para fotos e descrições enviadas pela loja','Estoque e disponibilidade seguem atualização manual']},
-      {name:'Vitrine Pro',price:'R$ 109,90',tag:'DUAS FRENTES DE VAREJO',cap:'Até 140 produtos · até 2 áreas',fit:'Para catálogos amplos ou duas linhas de produto no mesmo site.',features:['Tudo da Vitrine Ampliada','Até 140 produtos — mais 70 que o nível intermediário','Até 2 áreas/coleções com navegação separada','Destaques e coleções organizados por frente','Mais espaço para campanhas e coleções sazonais','Mensagem de WhatsApp pode identificar produto e área','Informações da loja compartilhadas entre as duas áreas','Sem checkout, pagamento, entrega ou controle de estoque'],future:['Sugestões de descrições e organização de catálogo com IA, sempre revisadas pela loja.','Visualização 3D/AR para produtos selecionados; provador virtual de roupas só deve ser considerado com tecnologia validada, consentimento e viabilidade de custo.']}
+      {name:'Vitrine Pro',price:'R$ 109,90',tag:'DUAS FRENTES DE VAREJO',cap:'Até 140 produtos · até 2 áreas',fit:'Para catálogos amplos ou duas linhas de produto no mesmo site.',features:['Tudo da Vitrine Ampliada','Até 140 produtos — mais 70 que o nível intermediário','Até 2 áreas/coleções com navegação separada','Destaques e coleções organizados por frente','Mais espaço para campanhas e coleções sazonais','Mensagem de WhatsApp pode identificar produto e área','Informações da loja compartilhadas entre as duas áreas','Sem checkout, pagamento, entrega ou controle de estoque'],future:['Guia de tamanho baseado nas medidas reais de cada peça; medidas da pessoa seriam opcionais — não pedir peso como requisito.','IA para rascunhar descrições e sugerir combinações usando apenas o catálogo da loja, com revisão humana antes de publicar.','Provador visual experimental por IA/AR, opcional e ilustrativo, com foto apenas mediante consentimento explícito, processamento e descarte definidos; sem promessa de caimento exato e sujeito a validação de privacidade e custo.','Filtros por tamanho, cor, categoria e preço, variações selecionadas na mensagem de WhatsApp e métricas agregadas de interesse, sem rastrear identidade do visitante.']}
     ],
     comparison:[['Limite de catálogo','Até 20 produtos','Até 70 produtos · +50','Até 140 produtos · +70'],['Categorias e seções','Categorias essenciais','Categorias ampliadas + coleções','Organização de até 2 áreas'],['Página e informações','Página responsiva, horário, mapa e contato','Inclui Essencial + mais espaço de apresentação','Inclui Ampliada + navegação por área'],['Fotos e destaques','Fotos por produto, fornecidas pela loja','Coleções e produtos em destaque','Destaques e campanhas por área'],['WhatsApp','Contato direto para dúvidas','Referência ao produto escolhido no texto','Referência ao produto e área no texto'],['Atalho “Avaliar”','Em destaque · link direto ao perfil público','Incluído · sem filtro de notas','Incluído · sem filtro de notas'],['Estoque e variações','Variações informativas · estoque manual','Tamanho/cor informativos · estoque manual','Sem estoque ou pagamento integrados'],['Placa física NFC + QR','Obrigatória · cobrança única estimada à parte','Obrigatória · cobrança única estimada à parte','Obrigatória · cobrança única estimada à parte'],['Operação que não está incluída','Checkout, pagamento ou entrega','Checkout, pagamento ou entrega','Checkout, pagamento, entrega ou estoque']]
   },
@@ -185,3 +185,49 @@ function selectLogo(key,save=true){
 let savedLogo='classic';try{savedLogo=localStorage.getItem('aurea-logo-choice')||'classic'}catch{}
 selectLogo(savedLogo,false);
 document.querySelectorAll('[data-select-logo]').forEach(button=>button.addEventListener('click',()=>selectLogo(button.dataset.selectLogo)));
+
+// Interactive fashion storefront concept: local-only demo, with no live inventory or checkout.
+const luxStore=$('#lux-store-demo');
+if(luxStore){
+  const productGrid=$('#lux-product-grid'),searchInput=$('#lux-search-input'),sortSelect=$('#lux-sort');
+  const products=$$('.lux-product-card',productGrid),filterButtons=$$('[data-lux-filter]',luxStore);
+  const inquiryDialog=$('#lux-inquiry-dialog'),inquiryMessage=$('#lux-inquiry-message');
+  const originalOrder=new Map(products.map((card,index)=>[card,index]));
+  let activeFilter='all';
+  let resultsStatus=$('#lux-results-status',luxStore);
+  if(!resultsStatus){resultsStatus=document.createElement('p');resultsStatus.id='lux-results-status';resultsStatus.className='sr-only';resultsStatus.setAttribute('aria-live','polite');productGrid.before(resultsStatus)}
+  function updateLuxProducts(){
+    const query=(searchInput?.value||'').trim().toLocaleLowerCase('pt-BR');let visible=0;
+    products.forEach(card=>{
+      const matchesCategory=activeFilter==='all'||card.dataset.category===activeFilter;
+      const matchesQuery=!query||card.dataset.name.toLocaleLowerCase('pt-BR').includes(query)||card.textContent.toLocaleLowerCase('pt-BR').includes(query);
+      card.hidden=!(matchesCategory&&matchesQuery);if(!card.hidden)visible++;
+    });
+    resultsStatus.textContent=`${visible} ${visible===1?'produto encontrado':'produtos encontrados'} na demonstração.`;
+  }
+  filterButtons.forEach(button=>button.addEventListener('click',()=>{
+    activeFilter=button.dataset.luxFilter;
+    filterButtons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});
+    updateLuxProducts();
+  }));
+  searchInput?.addEventListener('input',updateLuxProducts);
+  sortSelect?.addEventListener('change',()=>{
+    const sorted=[...products].sort((a,b)=>sortSelect.value==='low'?Number(a.dataset.price)-Number(b.dataset.price):sortSelect.value==='high'?Number(b.dataset.price)-Number(a.dataset.price):originalOrder.get(a)-originalOrder.get(b));
+    sorted.forEach(card=>productGrid.append(card));
+  });
+  luxStore.addEventListener('click',event=>{
+    const favorite=event.target.closest('.lux-favorite');
+    if(favorite){const saved=favorite.getAttribute('aria-pressed')!=='true';favorite.setAttribute('aria-pressed',String(saved));favorite.textContent=saved?'♥':'♡';return}
+    const inquire=event.target.closest('.lux-inquiry');
+    if(inquire&&!inquireDialog)return;
+    if(inquire){
+      const card=inquire.closest('.lux-product-card'),option=card.querySelector('[data-lux-size]');
+      const optionLabel=option?.closest('label')?.firstChild?.textContent.trim()||'Opção';
+      inquiryMessage.textContent=`Olá! Tenho interesse em ${card.dataset.productName}${option?` · ${optionLabel}: ${option.value}`:''}. Pode me confirmar as informações e a disponibilidade?`;
+      inquiryDialog.showModal();
+    }
+  });
+  const closeInquiry=()=>inquiryDialog?.close();
+  $('#lux-dialog-close')?.addEventListener('click',closeInquiry);$('#lux-dialog-ok')?.addEventListener('click',closeInquiry);
+  inquiryDialog?.addEventListener('click',event=>{if(event.target===inquiryDialog)closeInquiry()});
+}
