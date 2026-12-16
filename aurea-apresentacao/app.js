@@ -55,9 +55,11 @@ function updateProfitPlanLabels(key='food'){
     const item=areaPackages[key].plans[index];if(!item)return;
     const numericPrice=Number(item.price.replace(/[^0-9,]/g,'').replace(',','.'));
     card.dataset.price=String(numericPrice);card.dataset.supportMinutes=String(supportByTier[index]);
-    const tier=card.querySelector('[data-profit-tier]'),name=card.querySelector('[data-profit-name]'),price=card.querySelector('[data-profit-price]');
-    if(tier)tier.textContent=`NÍVEL ${index+1}`;if(name)name.textContent=item.name;if(price)price.textContent=`${item.price}/mês`;
+    const tier=card.querySelector('[data-profit-tier]'),name=card.querySelector('[data-profit-name]'),price=card.querySelector('[data-profit-price]'),cap=card.querySelector('[data-profit-cap]');
+    if(tier)tier.textContent=`NÍVEL ${index+1}`;if(name)name.textContent=item.name;if(price)price.textContent=`${item.price}/mês`;if(cap)cap.textContent=item.cap;
   });
+  $$('[data-profit-sector]').forEach(button=>{const selected=button.dataset.profitSector===key;button.setAttribute('aria-pressed',String(selected))});
+  const summary=$('#profit-sector-summary');if(summary)summary.textContent=`Estimativa para ${sectorNames[key]}: ${areaPackages[key].plans.map(item=>`${item.name} (${item.price}/mês)`).join(' · ')}. Os limites e o que cada pacote inclui variam por nicho.`;
 }
 function cumulativePackageFeatures(plans,index){
   const features=[],seen=new Set();
@@ -90,6 +92,10 @@ sectorButtons.forEach(button=>button.addEventListener('click',()=>{
   const key=button.dataset.sector;if(!areaPackages[key])return;
   sectorButtons.forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected))});
   renderAreaPackages(key);updateProfit();
+}));
+$$('[data-profit-sector]').forEach(button=>button.addEventListener('click',()=>{
+  const sectorButton=sectorButtons.find(item=>item.dataset.sector===button.dataset.profitSector);
+  sectorButton?.click();
 }));
 const menuButton=$('.nav-menu'),nav=$('.topbar nav');
 menuButton?.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));menuButton.setAttribute('aria-label',open?'Abrir navegação':'Fechar navegação');nav?.classList.toggle('nav-open',!open);menuButton.textContent=open?'☰':'×'});
