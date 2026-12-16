@@ -498,3 +498,34 @@ body[data-theme="dark"] .lux-store{box-shadow:none}
 @media(max-width:850px){.lux-header{grid-template-columns:auto 1fr auto;gap:14px}.lux-header nav{gap:11px}.lux-search{grid-column:2/3;grid-row:2;width:100%}.lux-review{grid-column:3;grid-row:1}.lux-hero{grid-template-columns:.9fr 1.1fr;min-height:330px}.lux-hero-image,.lux-hero-image img{min-height:330px}.lux-product-grid{gap:10px;padding-right:3%;padding-left:3%}.lux-size-note{margin-right:3%;margin-left:3%}}
 @media(max-width:650px){.lux-store-section{margin:48px auto 20px}.lux-store-intro{display:block}.lux-store-intro h3{font-size:35px}.lux-store-intro>p{margin-top:12px;font-size:13px}.lux-announcement{justify-content:center;padding:8px;font-size:7px}.lux-announcement span:nth-child(2){display:none}.lux-header{grid-template-columns:1fr auto;gap:12px;padding:12px 15px}.lux-header nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow:auto;white-space:nowrap;padding:5px 0 7px}.lux-header nav a{font-size:9px}.lux-search{grid-column:1/-1;grid-row:3}.lux-review{grid-column:2;grid-row:1}.lux-hero{grid-template-columns:1fr}.lux-hero-copy{padding:28px 23px}.lux-hero-copy h4{font-size:45px}.lux-hero-copy>small{margin-top:21px}.lux-hero-image,.lux-hero-image img{min-height:250px;height:250px}.lux-values{gap:10px;padding:13px 5px;font-size:6px;letter-spacing:.08em}.lux-values i{font-size:9px}.lux-products-head{display:block;padding:31px 16px 15px}.lux-products-head h4{font-size:29px}.lux-product-controls{align-items:flex-start;margin-top:17px;gap:9px}.lux-filter-group{max-width:100%;overflow:auto}.lux-filter-group button{white-space:nowrap;padding:7px 9px}.lux-sort-label{font-size:7px}.lux-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 12px 23px}.lux-product-card{padding:6px}.lux-product-tag{top:7px;left:6px;font-size:6px}.lux-favorite{width:27px;height:27px;top:5px;right:5px}.lux-product-info{display:block;padding:10px 2px 6px}.lux-product-info h5{font-size:17px}.lux-product-info p{min-height:30px;font-size:9px}.lux-product-info>strong{display:block;padding-top:6px;font-size:11px}.lux-product-options{align-items:flex-start;flex-direction:column;gap:5px}.lux-product-options label{font-size:8px}.lux-product-options select{max-width:90px;padding:4px 16px 4px 5px}.lux-fit-hint{font-size:7px}.lux-inquiry{min-height:39px;padding:8px;font-size:8px}.lux-size-note{grid-template-columns:auto 1fr;gap:10px;margin:0 12px 18px;padding:13px}.lux-size-note b{font-size:11px}.lux-size-note p{font-size:10px}.lux-size-note>a{grid-column:2;font-size:8px}.lux-footer{flex-direction:column;padding:13px 15px;font-size:7px}.lux-inquiry-dialog{padding:25px 19px}.lux-inquiry-dialog h4{font-size:25px}}
 @media(max-width:390px){.lux-product-grid{grid-template-columns:1fr}.lux-product-info{display:flex}.lux-product-info>strong{padding-top:3px}}
+
+/* Mobile is the primary shopping surface: clear tap targets, readable controls and reduced motion. */
+.lux-store :focus-visible{outline:3px solid #a58a5b;outline-offset:3px}
+.lux-product-card[hidden]{display:none}
+@media(max-width:650px){
+  .lux-header nav a{display:inline-flex;align-items:center;min-height:44px}
+  .lux-search{min-height:48px}
+  .lux-search input{font-size:16px}
+  .lux-filter-group button{min-height:44px;padding:9px 12px;font-size:12px}
+  .lux-sort-label{min-height:44px;font-size:10px}
+  .lux-sort-label select,.lux-product-options select{min-height:44px;padding-top:8px;padding-bottom:8px;font-size:16px}
+  .lux-product-options label{font-size:12px}
+  .lux-fit-hint{font-size:10px}
+  .lux-favorite{width:44px;height:44px;min-width:44px;min-height:44px;font-size:23px}
+  .lux-inquiry{min-height:48px;padding:10px 12px;font-size:12px}
+  .lux-size-note>a{display:inline-flex;align-items:center;min-height:44px;font-size:10px}
+  .lux-dialog-close{width:44px;height:44px;top:5px;right:5px}
+  .lux-dialog-ok{min-height:48px}
+}
+@media(max-width:480px){
+  .lux-product-grid{grid-template-columns:1fr}
+  .lux-product-image{aspect-ratio:4/4.4}
+  .lux-product-info{display:flex}
+  .lux-product-info p{min-height:0;font-size:11px}
+  .lux-product-info>strong{padding-top:3px;font-size:12px}
+  .lux-product-options{align-items:center;flex-direction:row}
+}
+@media(prefers-reduced-motion:reduce){
+  .lux-product-card,.lux-product-image img,.lux-inquiry,.area-package-cta{transition:none!important}
+  .lux-product-card:hover,.lux-product-card:hover .lux-product-image img,.area-package-cta:hover{transform:none}
+}
