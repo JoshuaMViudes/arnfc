@@ -140,7 +140,19 @@ A captura de referência indica Hostinger Unlimited a R$671,52 por 48 meses (≈
 
 **Não existe um número garantido de clientes por conta.** Um cliente, seja do plano de entrada ou do premium, normalmente usaria um site; planos maiores podem guardar mais fotos/dados e receber mais visitas. Como conta puramente teórica de armazenamento: 50 MB por site daria até 1.000 sites; 100 MB, até 500; 250 MB, até 200. Esses máximos não descontam sistema, backups, banco, arquivos compartilhados, nem limites de CPU, RAM, processos ou tráfego — então não são uma capacidade segura. Se cada site WordPress usar um banco separado, os 150 bancos viram um teto teórico para esse modelo, provavelmente antes do limite prático de desempenho.
 
-Para estimar o negócio, os **20 clientes do simulador são uma hipótese de rateio financeiro, não o limite da Hostinger**. Eu começaria com poucos parceiros (por exemplo, 10–20 sites leves), mediria armazenamento, CPU, RAM, processos, tráfego e suporte, e só depois aumentaria. Catálogo pesado, integrações e o painel/bot precisam ser medidos separadamente; a hospedagem compartilhada não garante capacidade de um serviço transacional intenso.
+### Simulação simples por tamanho de carteira
+
+Para comparação, assumo sites leves com **100 MB de arquivos por cliente** e, somente no cenário WordPress isolado, **um banco por site**. O rateio usa R$64,99/mês como valor de renovação indicado na referência.
+
+| Sites/clientes | Armazenamento estimado | Parte dos 50 GB | Bancos (1 por site) | Hospedagem rateada |
+|---:|---:|---:|---:|---:|
+| 10 | 1 GB | 2% | 10 de 150 | ≈ R$6,50/cliente/mês |
+| 20 | 2 GB | 4% | 20 de 150 | ≈ R$3,25/cliente/mês |
+| 50 | 5 GB | 10% | 50 de 150 | ≈ R$1,30/cliente/mês |
+
+É uma **simulação de armazenamento e custo**, não de desempenho. Os 100 MB não incluem crescimento, backups nem necessariamente arquivos da aplicação; bancos independentes são só uma hipótese. Não dá para converter 3 GB de RAM ou 2 CPUs em uma quantidade de clientes sem testar carga, tráfego e processamento.
+
+Para estimar o negócio, os **20 clientes do simulador são uma hipótese de rateio financeiro, não o limite da Hostinger**. Eu começaria com um piloto de cerca de 5–10 sites leves, mediria armazenamento, CPU, RAM, processos, tráfego e suporte no hPanel, e só então ampliaria gradualmente em direção a 20 e 50, conforme os resultados. Catálogo pesado, integrações e o painel/bot precisam ser medidos separadamente; a hospedagem compartilhada não garante capacidade de um serviço transacional intenso.
 
 A versão multiempresa — um sistema com vários estabelecimentos cadastrados, em vez de instalar um WordPress independente por loja — pode economizar sites e bancos, mas exige desenvolvimento seguro e isolamento correto dos dados. A decisão de hospedagem deve ser reavaliada quando essa arquitetura existir; “sites ilimitados” não significa recursos infinitos nem um total de clientes prometido.
 
@@ -150,7 +162,7 @@ A marca, o nome exibido e o identificador de endereço devem ser escolhidos pelo
 
 ## Assistente WhatsApp — somente no último plano (conceito futuro)
 
-**Decisão de escopo:** as ideias atualmente marcadas como estudo nos cards de cada segmento passam a compor o roadmap do plano mais completo, mantendo por enquanto o preço mensal indicativo atual, sem adicional próprio. Isso não significa que estejam ativas ou garantidas no contrato: prazos, compatibilidade, privacidade e custo precisam ser validados antes de lançar. O bot guiado também fica previsto somente nesse plano, com o limite descrito acima. Na primeira versão: menus e respostas fixas, sem IA. O estabelecimento configura horário, categorias e conteúdo aprovado, pode pausar e encaminhar a conversa a uma pessoa. O limite é **1.000 respostas automáticas enviadas pelo bot por mês**; cada resposta, inclusive menu, link de produto ou mensagem de ausência, consome uma unidade. Mensagens recebidas do cliente não contam; respostas enviadas por atendentes não gastam a cota do bot, mas podem consumir a franquia Meta compartilhada e gerar tarifa. O contador administrativo deve exibir o uso do bot e, separadamente, mensagens totais enviadas pelo negócio/estimativa Meta. Ao atingir a cota, pausar sem excedente automático.
+**Decisão de escopo:** as ideias mostradas nos cards de cada segmento passam a compor uma visão hipotética do plano mais completo, mantendo na simulação o preço mensal indicativo atual, sem adicional próprio. Isso não significa que estejam ativas ou garantidas no contrato: prazos, compatibilidade, privacidade e custo precisam ser validados antes de lançar. O bot guiado também fica previsto somente nesse plano, com o limite descrito acima. Na primeira versão: menus e respostas fixas, sem IA. O estabelecimento configura horário, categorias e conteúdo aprovado, pode pausar e encaminhar a conversa a uma pessoa. O limite é **1.000 respostas automáticas enviadas pelo bot por mês**; cada resposta, inclusive menu, link de produto ou mensagem de ausência, consome uma unidade. Mensagens recebidas do cliente não contam; respostas enviadas por atendentes não gastam a cota do bot, mas podem consumir a franquia Meta compartilhada e gerar tarifa. O contador administrativo deve exibir o uso do bot e, separadamente, mensagens totais enviadas pelo negócio/estimativa Meta. Ao atingir a cota, pausar sem excedente automático.
 
 O parceiro programa dias e horários no fuso de São Paulo, feriados e pausas. Fora do horário, o bot fica silencioso por padrão. Uma mensagem de ausência pode ser ativada, mas conta como resposta e deve ser enviada no máximo uma vez por sessão, respeitando a cota.
 

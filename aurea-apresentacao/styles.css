@@ -529,3 +529,24 @@ body[data-theme="dark"] .lux-store{box-shadow:none}
   .lux-product-card,.lux-product-image img,.lux-inquiry,.area-package-cta{transition:none!important}
   .lux-product-card:hover,.lux-product-card:hover .lux-product-image img,.area-package-cta:hover{transform:none}
 }
+
+/* Hypothetical shared-hosting capacity simulation */
+.hosting-simulation{padding-top:58px;padding-bottom:62px}
+.hosting-specs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:20px 0;padding:15px 17px;background:#f6f2ea;border:1px solid #e7dfd0;color:var(--ink);font-size:12px}
+.hosting-specs>b{width:100%;font:700 10px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.hosting-specs span{padding:7px 10px;background:#fff;border:1px solid #e8e1d5;border-radius:3px}
+.hosting-table-wrap{overflow-x:auto;border:1px solid #e9e2d7;background:#fff}
+.hosting-table{width:100%;border-collapse:collapse;min-width:650px;text-align:left}
+.hosting-table th,.hosting-table td{padding:13px 15px;border-bottom:1px solid #eee9e1;color:var(--ink);font-size:12px}
+.hosting-table thead th{background:#f7f4ee;font:700 10px/1.5 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.hosting-table thead small{font:400 10px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+.hosting-table tbody th{font:700 13px var(--display)}
+.hosting-sim-note,.hosting-recommendation{margin-top:15px;padding:15px 17px;background:#f7f4ee;color:var(--muted);font-size:12px;line-height:1.65}
+.hosting-sim-note b{color:var(--ink)}
+.hosting-recommendation{display:grid;grid-template-columns:170px 1fr;gap:15px;background:#edf2ed}
+.hosting-recommendation strong{color:var(--ink);font:700 12px var(--display);letter-spacing:.07em;text-transform:uppercase}
+.hosting-recommendation p{margin:0}
+body[data-theme="dark"] .hosting-specs,body[data-theme="dark"] .hosting-table-wrap,body[data-theme="dark"] .hosting-table th,body[data-theme="dark"] .hosting-table td{background:#252829;color:var(--ink);border-color:#414545}
+body[data-theme="dark"] .hosting-specs span,body[data-theme="dark"] .hosting-table thead th{background:#303434;border-color:#414545}
+body[data-theme="dark"] .hosting-sim-note,body[data-theme="dark"] .hosting-recommendation{background:#252829}
+@media(max-width:650px){.hosting-simulation{padding-top:44px;padding-bottom:48px}.hosting-recommendation{grid-template-columns:1fr;gap:5px}.hosting-specs{padding:12px}.hosting-table th,.hosting-table td{padding:11px 12px}}
