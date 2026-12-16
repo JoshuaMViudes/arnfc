@@ -550,3 +550,38 @@ body[data-theme="dark"] .hosting-specs,body[data-theme="dark"] .hosting-table-wr
 body[data-theme="dark"] .hosting-specs span,body[data-theme="dark"] .hosting-table thead th{background:#303434;border-color:#414545}
 body[data-theme="dark"] .hosting-sim-note,body[data-theme="dark"] .hosting-recommendation{background:#252829}
 @media(max-width:650px){.hosting-simulation{padding-top:44px;padding-bottom:48px}.hosting-recommendation{grid-template-columns:1fr;gap:5px}.hosting-specs{padding:12px}.hosting-table th,.hosting-table td{padding:11px 12px}}
+
+/* Internal operations and evidence-based cost model prototype */
+.cost-assumptions{margin:18px 0 24px;padding:22px;background:#f8f5ef;border:1px solid var(--line)}
+.cost-assumptions-head{display:grid;grid-template-columns:1fr minmax(250px,.72fr);gap:24px;align-items:end;margin-bottom:18px}
+.cost-assumptions-head h3{margin:4px 0 0;font:500 clamp(20px,2.4vw,28px)/1.15 var(--display);color:var(--ink)}
+.cost-assumptions-head>p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.cost-input-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cost-input-grid label{display:flex;flex-direction:column;gap:6px;color:var(--ink);font:600 11px/1.35 var(--sans)}
+.cost-input-grid input,.cost-input-grid select{width:100%;min-height:40px;padding:9px 10px;border:1px solid #d9d0c0;border-radius:2px;background:#fff;color:var(--ink);font:500 13px var(--sans)}
+.cost-input-grid input:focus,.cost-input-grid select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.cost-input-grid small{font:400 10px/1.45 var(--sans);color:var(--muted)}
+.provider-reference{margin-top:16px;padding:13px 15px;background:#fff;border-left:3px solid var(--gold);color:var(--muted);font-size:11px;line-height:1.6}
+.provider-reference b{color:var(--ink)}
+.internal-dashboard{padding-top:52px;padding-bottom:56px}
+.internal-demo-warning{margin:18px 0;padding:14px 16px;background:#f6efe3;border:1px solid #e7d7bc;color:#67553c;font-size:12px;line-height:1.55}
+.internal-demo-warning b{color:#433723}
+.internal-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.internal-dashboard-grid article{padding:17px 16px;background:var(--white);border:1px solid var(--line)}
+.internal-dashboard-grid article>span{color:var(--copper);font:700 9px var(--display);letter-spacing:.1em}
+.internal-dashboard-grid h3{margin:10px 0 7px;color:var(--ink);font:500 18px/1.1 var(--display)}
+.internal-dashboard-grid p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.internal-table-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--line);background:var(--white)}
+.internal-table{width:100%;min-width:760px;border-collapse:collapse;text-align:left}
+.internal-table th,.internal-table td{padding:13px 14px;border-bottom:1px solid var(--line);color:var(--ink);font-size:11px}
+.internal-table thead th{background:#f5f1e9;font:700 9px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.internal-table tbody td{text-align:center;color:var(--muted);line-height:1.6}
+.internal-build-note{margin:13px 0 0;padding:14px 16px;background:#f4f1e9;color:var(--muted);font-size:11px;line-height:1.6}
+.internal-build-note b{color:var(--ink)}
+body[data-theme="dark"] .cost-assumptions,body[data-theme="dark"] .internal-dashboard-grid article,body[data-theme="dark"] .internal-table-wrap{background:#252829;border-color:#414545}
+body[data-theme="dark"] .cost-input-grid input,body[data-theme="dark"] .cost-input-grid select,body[data-theme="dark"] .provider-reference,body[data-theme="dark"] .internal-table thead th{background:#303434;color:var(--ink);border-color:#515757}
+body[data-theme="dark"] .provider-reference,body[data-theme="dark"] .internal-build-note{background:#2d3130}
+body[data-theme="dark"] .internal-demo-warning{background:#342f25;border-color:#665338;color:#e0d2b7}
+body[data-theme="dark"] .internal-demo-warning b{color:#f1dfba}
+@media(max-width:980px){.internal-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cost-input-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.cost-assumptions{padding:15px 12px}.cost-assumptions-head{grid-template-columns:1fr;gap:8px}.cost-input-grid,.internal-dashboard-grid{grid-template-columns:1fr}.internal-dashboard{padding-top:42px;padding-bottom:46px}.internal-demo-warning{font-size:11px}.internal-table th,.internal-table td{padding:11px 12px}}

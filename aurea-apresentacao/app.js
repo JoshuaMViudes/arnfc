@@ -40,7 +40,7 @@ const areaPackages={
     comparison:[['Limite de conteúdo','Até 40 fichas · 20 por área','Até 80 fichas · 40 por área','Até 140 fichas · 70 por área'],['Organização','Duas áreas e categorias básicas','Categorias e destaques por frente','Navegação e destaques ampliados'],['Página e informações','Página responsiva; contato e endereço compartilhados','Inclui Duas Frentes + mais espaço','Inclui Plus + mais organização'],['Fotos e conteúdo','Fotos por ficha, enviadas pelo parceiro','Mais fotos e descrições por frente','Mais espaço para linhas sazonais'],['WhatsApp','Contato direto e compartilhado','Mensagem pode indicar área','Mensagem pode indicar área e ficha'],['Atalho “Avaliar”','Em destaque · link direto ao perfil público','Incluído · sem filtro de notas','Incluído · sem filtro de notas'],['Áreas no site','2 áreas','2 áreas','2 áreas'],['Placa física NFC + QR','Obrigatória · cobrança única estimada à parte','Obrigatória · cobrança única estimada à parte','Obrigatória · cobrança única estimada à parte'],['Assistente WhatsApp','Não incluído','Não incluído','Previsto neste plano: bot guiado para duas frentes, até 1.000 respostas automáticas/mês, contador e horários; em uma possível versão futura'],['Operação que não está incluída','Sistemas independentes, estoque ou checkout','Sistemas independentes, estoque ou checkout','Sistemas independentes, estoque ou checkout']]
   }
 };
-const supportByTier=[2.50,5,10];
+const supportByTier=[5,10,20];
 const $=(selector,root=document)=>root.querySelector(selector);const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
 function renderAreaComparison(key='food'){
   const table=$('#area-comparison');if(!table)return;
@@ -54,7 +54,7 @@ function updateProfitPlanLabels(key='food'){
   $$('.profit-card[data-profit-plan]').forEach((card,index)=>{
     const item=areaPackages[key].plans[index];if(!item)return;
     const numericPrice=Number(item.price.replace(/[^0-9,]/g,'').replace(',','.'));
-    card.dataset.price=String(numericPrice);card.dataset.support=String(supportByTier[index]);
+    card.dataset.price=String(numericPrice);card.dataset.supportMinutes=String(supportByTier[index]);
     const tier=card.querySelector('[data-profit-tier]'),name=card.querySelector('[data-profit-name]'),price=card.querySelector('[data-profit-price]');
     if(tier)tier.textContent=`NÍVEL ${index+1}`;if(name)name.textContent=item.name;if(price)price.textContent=`${item.price}/mês`;
   });
@@ -98,70 +98,66 @@ nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.
 const reel=$('.loop-reel'),track=$('.loop-track'),toggle=$('.loop-toggle');
 if(track){const first=track.querySelector('.loop-group');while(track.querySelectorAll('.loop-group').length<3){const clone=first.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(clone)}}
 toggle?.addEventListener('click',()=>{const paused=reel.classList.toggle('loop-paused');toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=paused?'Retomar movimento <span>▶</span>':'Pausar movimento <span>Ⅱ</span>'});
-// Annual contribution model: setup labor is always counted; the optional setup fee is revenue only when charged.
+// Cost simulator based on published market references plus editable, quote-dependent fields.
 const profitButtons=$$('.profit-controls [data-client-count]'),setupButtons=$$('.profit-mode [data-setup-mode]');
-const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}),hostingAnnual=64.99*12,toolsMonthly=10,feeRate=.04,requiredPlatePrice=49.90,assistedSetupPrice=39.90,assistedSetupMinutes=20,workRate=30;
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}),requiredPlatePrice=49.90,assistedSetupPrice=39.90,assistedSetupMinutes=20;
 let selectedClients=1,chargeSetup=false;
+function numericField(id,fallback=0){const el=$(`#${id}`),value=Number(el?.value);return Number.isFinite(value)&&value>=0?value:fallback}
+function costAssumptions(){
+  const payment=$('#cost-payment'),option=payment?.options?.[payment.selectedIndex];
+  return{hosting:numericField('cost-hosting',64.99),domainYear:numericField('cost-domain-year',40),coverDomain:$('#cost-domain-payer')?.value==='aurea',
+    feeRate:Number(option?.dataset?.rate??.0099),feeFixed:Number(option?.dataset?.fixed??0),serviceRate:numericField('cost-service-rate',.035),toolsPerClient:numericField('cost-tools-client'),waPerClient:numericField('cost-wa-client'),waFixed:numericField('cost-wa-fixed'),waSetup:numericField('cost-wa-setup'),
+    hourly:numericField('cost-hour',50),supportMinutes:[1,2,3].map((n,i)=>numericField(`cost-support-${n}`,supportByTier[i])),humanOverage:numericField('cost-human-overage'),plateCost:numericField('cost-plate'),shipping:numericField('cost-shipping')};
+}
 function updateSetupEquivalent(){
   const output=$('#setup-equivalent');if(!output)return;
-  const plateTotal=requiredPlatePrice*selectedClients;
-  const assistanceTotal=chargeSetup?assistedSetupPrice*selectedClients:0;
-  const oneTime=plateTotal+assistanceTotal;
-  const monthly=oneTime/12,perClient=monthly/selectedClients;
-  output.textContent=`${selectedClients} ${selectedClients===1?'cliente selecionado':'clientes selecionados'}: placa NFC + QR obrigatória ${brl.format(plateTotal)} uma vez${chargeSetup?` + implantação assistida ${brl.format(assistanceTotal)} uma vez`:''}; total único estimado ${brl.format(oneTime)} (frete não incluído), equivalente a ${brl.format(monthly)}/mês no primeiro ano (${brl.format(perClient)} por cliente/mês). Valores da placa ainda sujeitos a cotação.`;
+  const plateTotal=requiredPlatePrice*selectedClients,assistanceTotal=chargeSetup?assistedSetupPrice*selectedClients:0,oneTime=plateTotal+assistanceTotal;
+  output.textContent=`${selectedClients} ${selectedClients===1?'cliente selecionado':'clientes selecionados'}: cobrança da placa NFC + QR estimada em ${brl.format(plateTotal)} uma vez${chargeSetup?` + implantação assistida ${brl.format(assistanceTotal)} uma vez`:''}; total inicial ${brl.format(oneTime)}, sem frete. O valor de venda da placa não é o custo de compra; preencha a cotação nos campos abaixo.`;
 }
 function updateProfit(){
+  const a=costAssumptions();
   $$('.profit-card[data-profit-plan]').forEach(card=>{
-    const price=Number(card.dataset.price),support=Number(card.dataset.support),count=selectedClients;
-    const monthlyGross=price*count;
-    const boardInvoice=requiredPlatePrice*count;
-    const setupRevenue=chargeSetup?assistedSetupPrice*count:0;
-    const firstCharge=monthlyGross+boardInvoice+setupRevenue;
-    const monthlyHosting=64.99;
-    const monthlyToolsCost=toolsMonthly*count;
-    const monthlySupportCost=support*count;
-    const monthlyFeeCost=price*feeRate*count;
-    const monthlyKnownCost=monthlyToolsCost+monthlySupportCost+monthlyFeeCost+monthlyHosting;
+    const price=Number(card.dataset.price),count=selectedClients,index=card.dataset.profitPlan==='entry'?0:card.dataset.profitPlan==='middle'?1:2;
+    const supportMinutes=a.supportMinutes[index],supportPerClient=supportMinutes/60*a.hourly;
+    const monthlyGross=price*count,boardInvoice=requiredPlatePrice*count,setupRevenue=chargeSetup?assistedSetupPrice*count:0;
+    const firstCharge=monthlyGross+boardInvoice+setupRevenue,monthlyHosting=a.hosting;
+    const monthlyToolsCost=a.toolsPerClient*count,monthlySupportCost=supportPerClient*count,monthlyDomainCost=a.coverDomain?a.domainYear/12*count:0;
+    const monthlyProviderCost=a.waPerClient*count+a.waFixed;
+    // Conservative premium-tier scenario: assumes each bot uses its full 1,000 service-message allowance.
+    const monthlyMetaCost=index===2?a.humanOverage*a.serviceRate*count:0;
+    const monthlyFeeCost=monthlyGross*a.feeRate+a.feeFixed*count;
+    const monthlyKnownCost=monthlyToolsCost+monthlySupportCost+monthlyDomainCost+monthlyProviderCost+monthlyMetaCost+monthlyFeeCost+monthlyHosting;
     const monthlyContribution=monthlyGross-monthlyKnownCost;
-    const annualRecurring=monthlyGross*12;
-    const annualToolsCost=monthlyToolsCost*12;
-    const annualSupportCost=monthlySupportCost*12;
-    const setupLabor=(assistedSetupMinutes/60*workRate)*count;
-    const annualGross=annualRecurring+setupRevenue+boardInvoice;
-    const annualFeeCost=annualGross*feeRate;
-    const serviceCost=annualToolsCost+annualSupportCost+annualFeeCost+setupLabor;
-    const totalCost=serviceCost+hostingAnnual;
+    const annualRecurring=monthlyGross*12,annualToolsCost=monthlyToolsCost*12,annualSupportCost=monthlySupportCost*12;
+    const setupLabor=assistedSetupMinutes/60*a.hourly*count,annualGross=annualRecurring+setupRevenue+boardInvoice;
+    const annualFeeCost=annualGross*a.feeRate+a.feeFixed*count*12;
+    const annualDomainCost=a.coverDomain?a.domainYear*count:0;
+    const annualProviderCost=(a.waPerClient*count+a.waFixed)*12+a.waSetup*count;
+    const annualMetaCost=index===2?a.humanOverage*a.serviceRate*count*12:0;
+    const annualPlateCost=(a.plateCost+a.shipping)*count;
+    const serviceCost=annualToolsCost+annualSupportCost+annualDomainCost+annualProviderCost+annualMetaCost+annualFeeCost+setupLabor+annualPlateCost;
+    const hostingAnnual=a.hosting*12,totalCost=serviceCost+hostingAnnual;
+    // Annual contribution includes plate collections and subtracts their processing fees and actual purchase/shipping cost when entered.
     const contribution=annualGross-totalCost;
-    const perClientContribution=(price-(toolsMonthly+support+price*feeRate))*12+(chargeSetup?assistedSetupPrice*(1-feeRate):0)-(assistedSetupMinutes/60*workRate);
-    const breakEven=perClientContribution>0?Math.ceil(hostingAnnual/perClientContribution):'—';
+    const perClientAnnual=(price*a.feeRate*-1+price-a.toolsPerClient-supportPerClient-(a.coverDomain?a.domainYear/12:0)-a.waPerClient-(index===2?a.humanOverage*a.serviceRate:0))*12-a.feeFixed*12-a.waSetup-a.plateCost-a.shipping-(assistedSetupMinutes/60*a.hourly)+(chargeSetup?assistedSetupPrice*(1-a.feeRate):0);
+    const annualFixed=hostingAnnual+a.waFixed*12,breakEven=perClientAnnual>0?Math.ceil(annualFixed/perClientAnnual):'—';
     card.querySelectorAll('[data-monthly-revenue]').forEach(node=>node.textContent=brl.format(monthlyGross));
-    card.querySelector('[data-plate-invoice]').textContent=brl.format(boardInvoice);
-    card.querySelector('[data-setup-invoice]').textContent=brl.format(setupRevenue);
-    card.querySelector('[data-first-charge]').textContent=brl.format(firstCharge);
-    card.querySelector('[data-monthly-cost]').textContent=brl.format(monthlyKnownCost);
-    card.querySelector('[data-monthly-hosting]').textContent=brl.format(monthlyHosting);
-    card.querySelector('[data-monthly-tools]').textContent=brl.format(monthlyToolsCost);
-    card.querySelector('[data-monthly-support]').textContent=brl.format(monthlySupportCost);
-    card.querySelector('[data-monthly-fee]').textContent=brl.format(monthlyFeeCost);
-    card.querySelector('[data-monthly-profit]').textContent=brl.format(monthlyContribution);
-    card.querySelector('[data-annual-billings]').textContent=brl.format(annualGross);
-    card.querySelector('[data-service-cost]').textContent=brl.format(serviceCost);
-    card.querySelector('[data-annual-tools]').textContent=brl.format(annualToolsCost);
-    card.querySelector('[data-annual-support]').textContent=brl.format(annualSupportCost);
-    card.querySelector('[data-annual-fees]').textContent=brl.format(annualFeeCost);
-    card.querySelector('[data-setup-labor]').textContent=brl.format(setupLabor);
-    card.querySelector('[data-hosting-detail]').textContent=brl.format(hostingAnnual);
-    card.querySelector('[data-hosting-cost]').textContent=brl.format(hostingAnnual);
-    card.querySelector('[data-cost]').textContent=brl.format(totalCost);
-    card.querySelector('[data-profit]').textContent=brl.format(contribution);
-    card.querySelector('[data-breakeven]').textContent=String(breakEven);
-    card.querySelector('[data-scenario-clients]').textContent=`${count} ${count===1?'cliente':'clientes'}`;
+    card.querySelector('[data-plate-invoice]').textContent=brl.format(boardInvoice);card.querySelector('[data-setup-invoice]').textContent=brl.format(setupRevenue);card.querySelector('[data-first-charge]').textContent=brl.format(firstCharge);
+    card.querySelector('[data-monthly-cost]').textContent=brl.format(monthlyKnownCost);card.querySelector('[data-monthly-hosting]').textContent=brl.format(monthlyHosting);
+    card.querySelector('[data-monthly-domain]').textContent=brl.format(monthlyDomainCost);card.querySelector('[data-monthly-provider]').textContent=brl.format(monthlyProviderCost);card.querySelector('[data-monthly-meta]').textContent=brl.format(monthlyMetaCost);
+    card.querySelector('[data-monthly-tools]').textContent=brl.format(monthlyToolsCost);card.querySelector('[data-monthly-support]').textContent=brl.format(monthlySupportCost);card.querySelector('[data-monthly-fee]').textContent=brl.format(monthlyFeeCost);card.querySelector('[data-monthly-profit]').textContent=brl.format(monthlyContribution);
+    card.querySelector('[data-annual-billings]').textContent=brl.format(annualGross);card.querySelector('[data-service-cost]').textContent=brl.format(serviceCost);card.querySelector('[data-annual-tools]').textContent=brl.format(annualToolsCost);
+    card.querySelector('[data-annual-domain]').textContent=brl.format(annualDomainCost);card.querySelector('[data-annual-provider]').textContent=brl.format(annualProviderCost);card.querySelector('[data-annual-meta]').textContent=brl.format(annualMetaCost);card.querySelector('[data-annual-plate]').textContent=brl.format(annualPlateCost);
+    card.querySelector('[data-annual-support]').textContent=brl.format(annualSupportCost);card.querySelector('[data-annual-fees]').textContent=brl.format(annualFeeCost);card.querySelector('[data-setup-labor]').textContent=brl.format(setupLabor);
+    card.querySelector('[data-hosting-detail]').textContent=brl.format(hostingAnnual);card.querySelector('[data-hosting-cost]').textContent=brl.format(hostingAnnual);card.querySelector('[data-cost]').textContent=brl.format(totalCost);
+    card.querySelector('[data-profit]').textContent=brl.format(contribution);card.querySelector('[data-breakeven]').textContent=String(breakEven);card.querySelector('[data-scenario-clients]').textContent=`${count} ${count===1?'cliente':'clientes'}`;
     card.classList.toggle('is-negative',contribution<0);
   });
   updateSetupEquivalent();
 }
 profitButtons.forEach(button=>button.addEventListener('click',()=>{profitButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));selectedClients=Number(button.dataset.clientCount);updateProfit()}));
 setupButtons.forEach(button=>button.addEventListener('click',()=>{setupButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));chargeSetup=button.dataset.setupMode==='on';updateProfit()}));
+$$('.cost-assumptions input,.cost-assumptions select').forEach(input=>{input.addEventListener('input',updateProfit);input.addEventListener('change',updateProfit)});
 updateProfit();
 
 // Appearance preference is local to this browser; default to the refined light palette.
